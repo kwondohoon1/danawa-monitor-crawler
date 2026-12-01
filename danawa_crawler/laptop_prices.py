@@ -6,14 +6,13 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 
-import requests
-
 from danawa_crawler.core import (
     BASE_URL,
     Category,
+    CrawlerError,
     Product,
-    ajax_payload,
     category_page_url,
+    fetch_ajax_product_list,
     fetch_list_context,
     has_next_page,
     make_session,
@@ -51,111 +50,42 @@ LAPTOP_MAKERS = [
 ]
 
 
-def fetch_laptop_maker_page(
-    session: requests.Session,
-    context,
-    referer_url: str,
-    maker_name: str,
-    page: int,
-    list_count: int,
-    timeout: int,
-) -> str:
-    payload = ajax_payload(context, page, list_count)
-    payload["makerName"] = maker_name
-    response = session.post(
-        f"{BASE_URL}/list/ajax/getProductList.ajax.php",
-        data=payload,
-        headers={
-            "Referer": referer_url,
-            "X-Requested-With": "XMLHttpRequest",
-        },
+def laptop_maker_codes(session, context, timeout: int) -> dict[str, str]:
+    """제조사 이름 -> 다나와 제조사 코드. 새 목록(서버 액션)은 이름이 아니라 코드로 거른다(예: 에이서 2109)."""
+    response = session.get(
+        f"{BASE_URL}/api/list/search-option/",
+        params={"categoryCode": context.list_category_code, "mode": "extend"},
         timeout=timeout,
     )
     response.raise_for_status()
-    if not response.encoding or response.encoding.lower() == "iso-8859-1":
-        response.encoding = response.apparent_encoding
-    return response.text
+    for group in response.json().get("filterGroups") or []:
+        if group.get("type") == "maker":
+            # baseOptions 는 처음 보이는 10곳뿐 — GIGABYTE 같은 나머지는 sortableOptions('더보기')에 있다
+            options = list(group.get("allOptions") or group.get("baseOptions") or [])
+            for more in (group.get("sortableOptions") or {}).values():
+                options += more if isinstance(more, list) else []
+            return {str(option.get("label")): str(option.get("value")) for option in options if option.get("value")}
+    raise CrawlerError("Danawa laptop list has no maker filter")
 
 
-def crawl_laptop_maker(
-    session: requests.Session,
+def fetch_laptop_maker_page(
+    session,
     context,
     referer_url: str,
-    maker: LaptopMaker,
-    collected_at: str,
+    maker_code: str,
+    page: int,
     list_count: int,
-    max_pages: int,
-    delay: float,
     timeout: int,
-) -> list[Product]:
-    products_by_code: dict[str, Product] = {}
-
-    for page in range(1, max_pages + 1):
-        html = fetch_laptop_maker_page(
-            session=session,
-            context=context,
-            referer_url=referer_url,
-            maker_name=maker.maker_name,
-            page=page,
-            list_count=list_count,
-            timeout=timeout,
-        )
-        products = parse_products(html, LAPTOP_CATEGORY, collected_at)
-        new_count = merge_products(products_by_code, products)
-        print(
-            f"[laptop] {maker.label} page {page}: "
-            f"{len(products)} products, {new_count} new, {len(products_by_code)} maker total"
-        )
-
-        if not products:
-            break
-        if page > 1 and new_count == 0:
-            print(f"[laptop] {maker.label} stopping: duplicated page {page}")
-            break
-        if delay > 0:
-            time.sleep(delay)
-
-    return sorted(products_by_code.values(), key=lambda product: product.product_name)
-
-
-def crawl_laptop_maker_parallel(
-    context,
-    referer_url: str,
-    maker: LaptopMaker,
-    collected_at: str,
-    list_count: int,
-    max_pages: int,
-    timeout: int,
-    workers: int,
-) -> list[Product]:
-    products_by_code: dict[str, Product] = {}
-
-    def fetch_page(page: int) -> tuple[int, list[Product], bool]:
-        session = make_session()
-        html = fetch_laptop_maker_page(
-            session=session,
-            context=context,
-            referer_url=referer_url,
-            maker_name=maker.maker_name,
-            page=page,
-            list_count=list_count,
-            timeout=timeout,
-        )
-        return page, parse_products(html, LAPTOP_CATEGORY, collected_at), has_next_page(html, page)
-
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
-        futures = {executor.submit(fetch_page, page): page for page in range(1, max_pages + 1)}
-        for future in as_completed(futures):
-            page, products, has_next = future.result()
-            new_count = merge_products(products_by_code, products)
-            print(
-                f"[laptop] {maker.label} page {page}: "
-                f"{len(products)} products, {new_count} new, {len(products_by_code)} maker total"
-            )
-            if not has_next and page < max_pages:
-                print(f"[laptop] {maker.label} page {page}: no next page advertised")
-
-    return sorted(products_by_code.values(), key=lambda product: product.product_name)
+):
+    return fetch_ajax_product_list(
+        session=session,
+        context=context,
+        page=page,
+        list_count=list_count,
+        referer=referer_url,
+        timeout=timeout,
+        search_maker=maker_code,
+    )
 
 
 def crawl_laptop_prices(
@@ -172,16 +102,25 @@ def crawl_laptop_prices(
     collected_date = collected_at[:10]
     referer_url = category_page_url(LAPTOP_CATEGORY, 1, list_count)
     context = fetch_list_context(LAPTOP_CATEGORY, list_count, timeout)
+    codes = laptop_maker_codes(make_session(), context, timeout)
+    makers = []
+    for maker in LAPTOP_MAKERS:
+        if maker.maker_name in codes:
+            makers.append((maker, codes[maker.maker_name]))
+        else:
+            print(f"[laptop] {maker.label}: Danawa has no maker filter '{maker.maker_name}' now, skipped")
+    if not makers:
+        raise CrawlerError("None of the laptop makers is in Danawa's maker filter")
 
     products_by_code: dict[str, Product] = {}
 
-    def fetch_maker_page(maker: LaptopMaker, page: int) -> tuple[LaptopMaker, int, list[Product], bool]:
+    def fetch_maker_page(maker: LaptopMaker, code: str, page: int) -> tuple[LaptopMaker, int, list[Product], bool]:
         page_session = make_session()
         html = fetch_laptop_maker_page(
             session=page_session,
             context=context,
             referer_url=referer_url,
-            maker_name=maker.maker_name,
+            maker_code=code,
             page=page,
             list_count=list_count,
             timeout=timeout,
@@ -190,8 +129,8 @@ def crawl_laptop_prices(
 
     with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
         futures = {
-            executor.submit(fetch_maker_page, maker, page): (maker, page)
-            for maker in LAPTOP_MAKERS
+            executor.submit(fetch_maker_page, maker, code, page): (maker, page)
+            for maker, code in makers
             for page in range(1, max_pages_per_maker + 1)
         }
         for future in as_completed(futures):

@@ -6,8 +6,7 @@ from danawa_crawler import keyboard_specs
 from danawa_crawler.core import (
     Category,
     CrawlerError,
-    ajax_payload,
-    category_context_url,
+    action_payload,
     context_from_next_page,
     parse_list_context,
 )
@@ -36,13 +35,6 @@ HDD_PRODUCTS = (
 
 
 class ListContextTests(unittest.TestCase):
-    def test_context_url_uses_legacy_index_page(self):
-        category = Category(slug="monitor", name="모니터", url="https://prod.danawa.com/list/?cate=112757")
-        url = category_context_url(category, 90)
-        self.assertTrue(url.startswith("https://prod.danawa.com/list/index.php?"))
-        self.assertIn("cate=112757", url)
-        self.assertIn("listCount=90", url)
-
     def test_context_from_next_page_uses_origin_category_code(self):
         # The RSC payload is split across push() calls, so the parser must join them first.
         payload = HDD_PAYLOAD + HDD_PRODUCTS
@@ -61,9 +53,9 @@ class ListContextTests(unittest.TestCase):
         self.assertEqual(context.category_mapping_code, "714")
         self.assertEqual(context.total_count, 400)
 
-        payload_fields = ajax_payload(context, 2, 90)
+        payload_fields = action_payload(context, 2, 90)
         self.assertEqual(payload_fields["categoryCode"], "763")
-        self.assertEqual(payload_fields["listCategoryCode"], "29614")
+        self.assertEqual(payload_fields["physicsCate2"], "877")
         self.assertEqual(payload_fields["page"], 2)
 
     def test_parse_list_context_dispatches_on_page_type(self):

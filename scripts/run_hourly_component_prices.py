@@ -84,11 +84,11 @@ def commit_and_push(categories: list[str], message: str) -> None:
     raise RuntimeError("git push failed")
 
 
-def collect(day: str, hour: int, categories: list[str], use_git: bool) -> None:
+def collect(day: str, hour: int, categories: list[str], use_git: bool) -> bool:
     collected_at = now_kst().isoformat(timespec="seconds")
     if not crawl(categories):
         print(f"{day} {hour:02d}:00 crawl failed; will retry at the next hour", flush=True)
-        return
+        return False
     output_dir = ROOT / "data"
     for category in categories:
         try:
@@ -115,6 +115,16 @@ def collect(day: str, hour: int, categories: list[str], use_git: bool) -> None:
     update_readme(ROOT / "README.md", output_dir, day)
     if use_git:
         commit_and_push(categories, f"Update GPU RAM SSD price CSV {day} {hour:02d}:00")
+    return True
+
+
+def finished(failed: list[str]) -> int:
+    """이 실행 중 수집에 실패한 시간이 있으면 실패(1)로 끝낸다. 다음 실행으로 넘기기(hand_over)는 이미 끝난 뒤라
+    체인은 그대로 이어진다. (2026-11-24~ 목록 수집이 매번 실패했는데 작업은 '성공'으로 끝나서 1주일 동안 몰랐다)"""
+    if failed:
+        print(f"::error::Danawa crawl failed for {', '.join(failed)}", flush=True)
+        return 1
+    return 0
 
 
 def daily_watchdog() -> None:
@@ -149,6 +159,7 @@ def main() -> int:
     categories = args.category or list(HOURLY_CATEGORIES)
     use_git = not args.no_git
     deadline = now_kst() + timedelta(minutes=args.max_minutes)
+    failed: list[str] = []
 
     while True:
         now = now_kst()
@@ -159,18 +170,19 @@ def main() -> int:
             if slot_done(ROOT / "data", day, hour, categories):
                 print(f"{day} {hour:02d}:00 already collected", flush=True)
             else:
-                collect(day, hour, categories, use_git)
+                if collect(day, hour, categories, use_git) is False:
+                    failed.append(f"{day} {hour:02d}:00")
                 if not args.once and current_slot(now_kst()) not in (None, hour):
                     # 수집이 다음 정각을 넘겨 끝났으면 그 시간 몫을 바로 수집
                     # (아래 next_collection 은 이미 지난 정각을 건너뛰어 그 시간이 통째로 빠졌다)
                     continue
 
         if args.once:
-            return 0
+            return finished(failed)
         upcoming = next_collection(now_kst())
         if not use_git and upcoming.date() != now_kst().date():
             print("Today's 07:00-18:00 window is finished", flush=True)
-            return 0
+            return finished(failed)
         if upcoming + timedelta(minutes=10) > deadline:
             # 다음 수집이 이 실행의 시간 안에 안 들어오면, 시간 한도 직전까지 기다렸다가 새 실행에 넘긴다
             # (밤새 체인을 이어 다음 날 07:00 에 이미 떠 있도록 — GitHub 예약 실행은 몇 시간씩 늦게 옴)
@@ -182,7 +194,7 @@ def main() -> int:
             print(f"Handing over before {upcoming:%m-%d %H:%M} (job time limit)", flush=True)
             if use_git:
                 hand_over()
-            return 0
+            return finished(failed)
         wait = (upcoming - now_kst()).total_seconds()
         print(f"Sleeping {wait / 60:.1f} min until {upcoming:%Y-%m-%d %H:%M} KST", flush=True)
         sleep_with_watchdog(max(0, wait) + 5, use_git)

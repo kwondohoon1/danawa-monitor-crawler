@@ -6,6 +6,7 @@ come in the old design), so display_tech is filled from the list filtered by eac
 """
 
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,6 +16,7 @@ from danawa_crawler import core, monitor_specs
 from danawa_crawler.core import Category, Product, fetch_ajax_product_list, fetch_list_context, load_categories
 
 MINI_LED = "373925|1145746|1145746|OR"
+EMPTY_LIST = '0:{"a":"$@1"}' + chr(10) + '1:{"success":true,"data":{"products":[],"totalCount":0,"pagination":{"hasNextPage":false}}}' + chr(10)
 
 # Part of /api/list/search-option/?categoryCode=757&mode=extend (2026-11-17)
 SEARCH_OPTION = {
@@ -37,7 +39,7 @@ SEARCH_OPTION = {
 
 def make_context(search_attributes=()) -> core.DanawaListContext:
     fields = {name: "" for name in core.DanawaListContext.__dataclass_fields__}
-    fields["search_attributes"] = search_attributes
+    fields.update(search_attributes=search_attributes, group="11", depth="2")
     return core.DanawaListContext(**fields)
 
 
@@ -46,19 +48,19 @@ def product(code: str) -> Product:
 
 
 class ListFilterTests(unittest.TestCase):
-    def test_filter_is_sent_as_search_attribute_value(self):
+    def sent_body(self, context) -> dict:
         session = mock.Mock()
-        session.post.return_value = mock.Mock(text="<html></html>", encoding="utf-8")
-        fetch_ajax_product_list(session, make_context((MINI_LED,)), 1, 90, "https://prod.danawa.com/list/?cate=112757", 5)
-        data = session.post.call_args.kwargs["data"]
-        self.assertIn(("searchAttributeValue[]", MINI_LED), data)
+        session.post.return_value = mock.Mock(status_code=200, text=EMPTY_LIST)
+        with mock.patch.object(core, "find_server_action", return_value="action"):
+            fetch_ajax_product_list(session, context, 1, 90, "https://prod.danawa.com/list/?cate=112757", 5)
+        return json.loads(session.post.call_args.kwargs["data"])[0]
+
+    def test_filter_is_sent_as_search_attribute_value(self):
+        # 새 목록(서버 액션)은 '속성|값|OR' 형식 (2026-12 브라우저에서 Mini LED 를 눌러 확인)
+        self.assertEqual(self.sent_body(make_context((MINI_LED,)))["searchAttributeValue"], "373925|1145746|OR")
 
     def test_plain_list_sends_no_filter(self):
-        session = mock.Mock()
-        session.post.return_value = mock.Mock(text="<html></html>", encoding="utf-8")
-        fetch_ajax_product_list(session, make_context(), 1, 90, "https://prod.danawa.com/list/?cate=112757", 5)
-        data = session.post.call_args.kwargs["data"]
-        self.assertFalse([key for key, _ in data if key == "searchAttributeValue[]"])
+        self.assertEqual(self.sent_body(make_context())["searchAttributeValue"], "$undefined")
 
     def test_list_context_keeps_category_filter(self):
         category = Category(slug="monitor_miniled", name="모니터 Mini LED", url="https://prod.danawa.com/list/?cate=112757",

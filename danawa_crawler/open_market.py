@@ -21,19 +21,24 @@ that stands alone can be seen at a glance.
 from __future__ import annotations
 
 import csv
+import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Callable
 
-from .core import make_session, write_csv
+from .core import BASE_URL, call_server_action, make_session, write_csv
+from .session import per_thread
 from .listings import ELEVEN, Listings, split
 from .price_outliers import CONSENSUS_MALLS, OUTLIER_RATIO, _SKIP_NAME, _int
 
 
 OPEN_FIELDS = ["product_code", "product_name", "price", "shipping", "mall", "offers", "removed", "price2", "ship2", "mall2"]
-OPEN_URL = "https://prod.danawa.com/info/ajax/getPartPriceCompareMallList.ajax.php"
+# 상품 페이지의 '쇼핑몰별 최저가' 판매 목록 (Next.js 서버 액션). 옛 info/ajax/getPartPriceCompareMallList.ajax.php 는
+# 2026-11 부터 403. 인자: [상품코드, [분류1~4], 정렬·필터, {묶음: 받을 개수}] — 분류를 0 으로 줘도 같은 목록이 온다.
+OFFER_ACTION = "getPriceCompareTabAction"
+OFFER_SECTIONS = ("openMarket", "affiliate")   # 오픈마켓, 백화점/홈쇼핑/종합몰 (현금몰 cardCash·publicSell 은 안 씀)
 OFFERS = 10              # 상품당 묶음별로 받는 판매 수 (가격순)
 WORKERS = 8
 
@@ -53,8 +58,30 @@ def shipping_fee(text: str) -> int | None:
     return int(digits) if digits else None
 
 
+def offers_from_sections(result: dict) -> list[dict]:
+    """서버 액션 판매 목록(sections) -> [{price, mall, name, shipping, code}] 가격순."""
+    offers = []
+    for section in result.get("sections") or []:
+        if section.get("sectionType") not in OFFER_SECTIONS:
+            continue
+        for item in section.get("items") or []:
+            price, mall = item.get("rawPrice"), item.get("companyCode")
+            if not isinstance(price, int) or not mall:
+                continue
+            label = str(item.get("shop") or mall).strip()
+            if item.get("hasNpay"):
+                label += "(스마트스토어)"
+            shipping = shipping_fee(item.get("delivery") or "") if item.get("delivery") else item.get("deliveryPrice")
+            offers.append({"price": price, "mall": mall, "name": label, "shipping": shipping,
+                           "code": str(item.get("linkProductCode") or "")})
+    return sorted(offers, key=lambda o: o["price"])
+
+
 def parse_offers(html: str) -> list[dict]:
-    """오픈마켓·종합몰 판매 목록 -> [{price, mall, name, shipping, code}] 가격순 (code = 그 쇼핑몰의 상품번호)."""
+    """오픈마켓·종합몰 판매 목록 -> [{price, mall, name, shipping, code}] 가격순 (code = 그 쇼핑몰의 상품번호).
+    서버 액션 응답(JSON)과 옛 AJAX HTML 둘 다 읽는다."""
+    if html.lstrip().startswith("{"):
+        return offers_from_sections(json.loads(html))
     offers = []
     for item in _ITEM.findall(html):
         mall, price, name = _MALL.search(item), _PRICE.search(item), _NAME.search(item)
@@ -70,21 +97,15 @@ def parse_offers(html: str) -> list[dict]:
 
 
 def default_fetch() -> Callable[[str], str]:
-    session = make_session()
-
-    def part(code: str, mall_type: str, count_field: str) -> str:
-        response = session.post(
-            OPEN_URL,
-            data={"pcode": code, "sMallType": mall_type, "nPage": 1, "sSortType": "minPrice", count_field: OFFERS},
-            headers={"Referer": f"https://prod.danawa.com/info/?pcode={code}", "X-Requested-With": "XMLHttpRequest"},
-            timeout=15,
-        )
-        response.raise_for_status()
-        return response.content.decode("utf-8", "replace")
+    session = per_thread(make_session)   # 스레드 풀에서 부른다 — curl_cffi 세션은 스레드마다 따로
+    options = {"sortType": "minPrice", "postPriceYN": False, "cardSaleYN": False, "openMarketMallCodes": [],
+               "affiliateMallCodes": [], "deliveryLeftRight": False, "warrantyYN": False}
 
     def fetch(code: str) -> str:
         # 오픈마켓 + 백화점/홈쇼핑/종합몰 (현금몰인 '카드/현금 동일 전문몰'·'일반 전문몰'은 받지 않음)
-        return part(code, "OpenMarket", "nOpenMarketMoreCount") + part(code, "Affiliate", "nAffiliateMoreCount")
+        args = [int(code), [0, 0, 0, 0], options, {section: OFFERS for section in OFFER_SECTIONS}]
+        result = call_server_action(session(), f"{BASE_URL}/info/?pcode={code}", "info", OFFER_ACTION, args, 15)
+        return json.dumps(result, ensure_ascii=False)
 
     return fetch
 

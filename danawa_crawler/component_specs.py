@@ -11,9 +11,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable, Iterable
 
-import requests
 
-from danawa_crawler.core import DEFAULT_USER_AGENT, normalize_space
+from danawa_crawler import session as browser_session
+from danawa_crawler.core import normalize_space
 from danawa_crawler.monitor_specs import (
     drop_session,
     has_spec_container,
@@ -174,20 +174,17 @@ def extract_component_specs(component: ComponentSpec, html: str, product_name: s
     return specs
 
 
-def make_session() -> requests.Session:
-    session = requests.Session()
-    session.headers.update(
-        {
-            "User-Agent": DEFAULT_USER_AGENT,
+def make_session():
+    # 다나와(Akamai)가 requests 의 TLS 지문을 403 으로 막아서 크롬을 흉내 내는 curl_cffi 세션 (session.py)
+    return browser_session.make_session(
+        headers={
             "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Referer": "https://prod.danawa.com/",
         }
     )
-    return session
 
 
-def get_session() -> requests.Session:
+def get_session():
     session = getattr(_thread_local, "session", None)
     if session is None:
         session = make_session()
@@ -326,7 +323,7 @@ def probe(component: ComponentSpec, item: ComponentInput, timeout: int, waits=PR
         try:
             get_session().get(item.product_url, timeout=timeout).raise_for_status()
             return True
-        except requests.RequestException as exc:
+        except browser_session.RequestException as exc:
             last = exc
     print(f"{component.slug} specs: probe failed - {type(last).__name__}: {last}", flush=True)
     return False

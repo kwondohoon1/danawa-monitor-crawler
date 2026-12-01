@@ -1,4 +1,5 @@
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -31,6 +32,23 @@ class ParseTests(unittest.TestCase):
             {"price": 1475000, "mall": "TSC166", "name": "린드스토어(스마트스토어)", "shipping": 0, "code": "1"},
             {"price": 1479000, "mall": "EE128", "name": "EE128몰", "shipping": 3000, "code": "1"},
         ], parse_offers(html))
+
+    def test_reads_the_server_action_sections(self):
+        # 2026-12 getPriceCompareTabAction 응답 일부 (현금몰 cardCash·publicSell 은 안 씀)
+        item = lambda shop, code, price, delivery, npay=False, link="9": {
+            "shop": shop, "companyCode": code, "rawPrice": price, "delivery": delivery, "deliveryPrice": 0,
+            "hasNpay": npay, "linkProductCode": link}
+        answer = {"sections": [
+            {"sectionType": "openMarket", "items": [item("G마켓", "EE128", 1479000, "배송비 3,000원"),
+                                                     item("린드스토어", "TSC166", 1475000, "무료배송", npay=True)]},
+            {"sectionType": "affiliate", "items": [item("하이마트", "TJ418", 1480000, "유/무료배송")]},
+            {"sectionType": "cardCash", "items": [item("컴오아시스", "PV203", 1300000, "무료배송")]},
+        ]}
+        self.assertEqual([
+            {"price": 1475000, "mall": "TSC166", "name": "린드스토어(스마트스토어)", "shipping": 0, "code": "9"},
+            {"price": 1479000, "mall": "EE128", "name": "G마켓", "shipping": 3000, "code": "9"},
+            {"price": 1480000, "mall": "TJ418", "name": "하이마트", "shipping": None, "code": "9"},
+        ], parse_offers(json.dumps(answer, ensure_ascii=False)))
 
     def test_shipping_fee(self):
         self.assertEqual(0, shipping_fee("무료배송"))

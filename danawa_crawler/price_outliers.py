@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Callable
 
 from .core import make_session, next_flight_text, write_csv
+from .session import per_thread
 from .listings import NEW_RATIO, Listings, split
 
 
@@ -201,11 +202,11 @@ def _set_today(path: Path, day: str, fixes: dict[str, str]) -> None:
 
 
 def default_fetch(category: str) -> Callable[[str], str]:
-    session = make_session()
+    session = per_thread(make_session)   # 스레드 풀에서 부른다 — curl_cffi 세션은 스레드마다 따로
 
     def fetch(code: str) -> str:
         url = f"https://prod.danawa.com/info/?pcode={code}&cate={CATE_CODES[category]}"
-        response = session.get(url, timeout=15)
+        response = session().get(url, timeout=15)
         response.raise_for_status()
         return response.text
 

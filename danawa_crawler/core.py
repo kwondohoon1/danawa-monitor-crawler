@@ -6,17 +6,19 @@ import json
 import math
 import re
 import sys
+import threading
 import time
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta, timezone
+from html import unescape as html_unescape
 from pathlib import Path
 from typing import Iterable
-from urllib.parse import parse_qs, parse_qsl, urlencode, urljoin, urlparse, urlunparse
+from urllib.parse import parse_qs, parse_qsl, quote, urlencode, urljoin, urlparse, urlunparse
 
 import requests
 from bs4 import BeautifulSoup
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
+
+from . import session as browser_session
 
 
 BASE_URL = "https://prod.danawa.com"
@@ -112,6 +114,9 @@ class SegmentResult:
     total_count: int | None
     pages: int
     stopped_on_duplicate: bool
+    # 목록에 실린 상품(대표 상품) 코드 -> 가격. 다나와 totalCount 는 이것을 센다(용량·색상 옵션은 안 셈).
+    # 옵션까지 펼친 products 수로 비교하면 옵션이 많은 키보드에서 '다 받았다'고 잘못 판단했다(2026-12).
+    listed: dict[str, int | None] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -123,6 +128,17 @@ class Product:
     price_text: str
     product_url: str
     collected_at: str
+
+
+@dataclass(frozen=True)
+class ListPage:
+    """새 목록(서버 액션 fetchProductList) 한 페이지. parse_products·total_count_from_html·has_next_page 가
+    옛 AJAX 목록 HTML 대신 받는다."""
+
+    products: tuple[dict, ...]
+    total_count: int | None
+    has_next: bool
+    add_delivery: bool  # True 면 배송비 포함가(price.total)를 쓴다 — 옛 목록의 '배송비포함' 옵션과 같은 기준
 
 
 class CrawlerError(RuntimeError):
@@ -224,23 +240,8 @@ def fetch_with_requests(session: requests.Session, url: str, timeout: int) -> st
     response = session.get(url, timeout=timeout)
     response.raise_for_status()
     if not response.encoding or response.encoding.lower() == "iso-8859-1":
-        response.encoding = response.apparent_encoding
+        response.encoding = getattr(response, "apparent_encoding", None) or "utf-8"
     return response.text
-
-
-def make_retry_adapter() -> HTTPAdapter:
-    retry = Retry(
-        total=REQUEST_RETRIES,
-        connect=REQUEST_RETRIES,
-        read=REQUEST_RETRIES,
-        status=REQUEST_RETRIES,
-        backoff_factor=REQUEST_BACKOFF,
-        status_forcelist=RETRY_STATUS_CODES,
-        allowed_methods=frozenset({"GET", "POST"}),
-        raise_on_status=False,
-        respect_retry_after_header=True,
-    )
-    return HTTPAdapter(max_retries=retry, pool_connections=16, pool_maxsize=16)
 
 
 def extract_js_object_body(html: str, variable_name: str) -> str:
@@ -287,7 +288,9 @@ def selected_sort_method(soup: BeautifulSoup) -> str:
     return "BEST"
 
 
-def total_count_from_html(html: str) -> int | None:
+def total_count_from_html(html: str | ListPage) -> int | None:
+    if isinstance(html, ListPage):
+        return html.total_count
     soup = BeautifulSoup(html, "html.parser")
     total_count_input = soup.select_one("input#totalProductCount")
     if total_count_input:
@@ -439,17 +442,11 @@ def parse_list_context(html: str) -> DanawaListContext:
     raise CrawlerError("Danawa list page has neither legacy oGlobalSetting nor Next.js data")
 
 
-def category_context_url(category: Category, list_count: int) -> str:
-    # /list/ is A/B routed to the Next.js frontend; /list/index.php still serves the legacy page.
-    parts = urlparse(category_page_url(category, 1, list_count))
-    return urlunparse(parts._replace(path="/list/index.php"))
-
-
 def fetch_list_context(category: Category, list_count: int, timeout: int) -> DanawaListContext:
-    urls = [category_context_url(category, list_count), category_page_url(category, 1, list_count)]
+    # /list/index.php(옛 목록)는 2026-11 부터 404 — Next.js 목록 페이지만 남았다
+    url = category_page_url(category, 1, list_count)
     last_error: Exception | None = None
     for attempt in range(CONTEXT_FETCH_ATTEMPTS):
-        url = urls[attempt % len(urls)]
         # Danawa pins the frontend variant to the TCP connection, so every attempt uses a fresh session.
         session = make_session()
         try:
@@ -466,52 +463,171 @@ def fetch_list_context(category: Category, list_count: int, timeout: int) -> Dan
     raise CrawlerError(f"Could not load Danawa list context for {category.name}: {last_error}")
 
 
-def ajax_payload(context: DanawaListContext, page: int, list_count: int) -> dict[str, str | int]:
+LIST_ACTION = "fetchProductList"
+UNDEFINED = "$undefined"  # 서버 액션 인자에서 '값 없음' (React 가 undefined 를 이렇게 보낸다)
+SERVER_ACTION_REF = re.compile(r'createServerReference\)\("([0-9a-f]{40,})",[^)]*?"(\w+)"\)')
+NEXT_CHUNK = re.compile(r'/_next/static/chunks/[^"\'\s]+?\.js')
+_server_actions: dict[str, str] = {}
+_server_actions_lock = threading.Lock()
+
+
+def router_state_tree(segment: str) -> str:
+    """next-router-state-tree 헤더 (목록은 'list', 상품 페이지는 'info')."""
+    tree = ["", {"children": ["(catalog)", {"children": [segment, {"children": ["__PAGE__", {}, None, None, 0]},
+                                                         None, None, 0]}, None, None, 0]}, None, None, 16]
+    return quote(json.dumps(tree, separators=(",", ":")))
+
+
+def server_action_ids(js: str) -> dict[str, str]:
+    """{액션 이름: id} — 페이지 JS 의 createServerReference("<id>", ..., "<이름>")."""
+    return {name: action_id for action_id, name in SERVER_ACTION_REF.findall(js)}
+
+
+def forget_server_actions() -> None:
+    with _server_actions_lock:
+        _server_actions.clear()
+
+
+def find_server_action(session, page_url: str, name: str, timeout: int) -> str:
+    """서버 액션 id. 다나와가 새로 배포할 때마다 바뀌므로 페이지의 JS 조각에서 이름으로 찾는다(실행 중엔 기억).
+    찾는 동안 잠가 둔다 — 스레드 여러 개가 한꺼번에 페이지·JS 수십 개를 받으러 가지 않게."""
+    with _server_actions_lock:
+        if name in _server_actions:
+            return _server_actions[name]
+        html = fetch_with_requests(session, page_url, timeout)
+        found: dict[str, str] = {}
+        for chunk in dict.fromkeys(NEXT_CHUNK.findall(html)):
+            try:
+                found.update(server_action_ids(fetch_with_requests(session, urljoin(BASE_URL, chunk), timeout)))
+            except Exception as exc:  # noqa: BLE001
+                print(f"server action lookup: {chunk} failed ({exc})")
+            if name in found:
+                break
+        _server_actions.update(found)
+    if name not in found:
+        raise CrawlerError(f"Could not find Danawa server action {name} on {page_url}")
+    return found[name]
+
+
+def parse_rsc_result(text: str):
+    """서버 액션 응답(RSC 줄 형식 '0:{"a":"$@1",...}' / '1:{...}')에서 돌려준 값."""
+    rows: dict[str, str] = {}
+    for line in text.splitlines():
+        key, sep, value = line.partition(":")
+        if sep and key.isalnum():
+            rows[key] = value
+    try:
+        answer = json.loads(rows["0"])["a"]
+        if isinstance(answer, str) and answer.startswith("$@"):
+            return json.loads(rows[answer[2:]])
+        return answer
+    except (KeyError, ValueError, TypeError) as exc:
+        raise CrawlerError(f"Unexpected Danawa server action answer: {text[:200]!r}") from exc
+
+
+def call_server_action(session, page_url: str, segment: str, name: str, args: list, timeout: int):
+    """다나와 Next.js 서버 액션 호출 (브라우저와 같은 형식). 배포가 바뀌어 id 가 안 맞으면 한 번 다시 찾는다."""
+    body = json.dumps(args, ensure_ascii=False).encode("utf-8")
+    for attempt in range(2):
+        action = find_server_action(session, page_url, name, timeout)
+        response = session.post(
+            page_url,
+            data=body,
+            headers={
+                "Accept": "text/x-component",
+                "Content-Type": "text/plain;charset=UTF-8",
+                "next-action": action,
+                "next-router-state-tree": router_state_tree(segment),
+                "Origin": BASE_URL,
+                "Referer": page_url,
+            },
+            timeout=timeout,
+        )
+        if attempt == 0 and (response.status_code == 404 or not response.text.startswith("0:")):
+            print(f"server action {name}: answer {response.status_code}, looking up the action again")
+            forget_server_actions()
+            continue
+        response.raise_for_status()
+        return parse_rsc_result(response.text)
+    raise CrawlerError(f"Danawa server action {name} did not answer")
+
+
+def search_attribute_value(values: Iterable[str]) -> str:
+    """옛 목록 필터 '속성|값|값|OR'(설정 파일 형식) -> 새 목록 '속성|값|OR', 여러 개면 쉼표로 잇는다."""
+    parts = []
+    for value in values:
+        fields = value.split("|")
+        if len(fields) == 4 and fields[1] == fields[2]:
+            fields = [fields[0], fields[1], fields[3]]
+        parts.append("|".join(fields))
+    return ",".join(parts)
+
+
+def action_payload(
+    context: DanawaListContext,
+    page: int,
+    list_count: int,
+    sort_method: str | None = None,
+    price_min: int | None = None,
+    price_max: int | None = None,
+    search_maker: str | None = None,
+) -> dict[str, str | int]:
+    """fetchProductList 인자 — 브라우저가 보내는 것과 같은 모양 (tests/test_server_action_list.py)."""
+
+    def cate(value: str) -> str:
+        return "" if value in ("", "0") else value
+
+    def optional(value):
+        return UNDEFINED if value is None or value == "" else value
+
     return {
-        "page": page,
-        "listCategoryCode": context.list_category_code,
         "categoryCode": context.category_code,
-        "physicsCate1": context.physics_cate1,
-        "physicsCate2": context.physics_cate2,
-        "physicsCate3": context.physics_cate3,
-        "physicsCate4": context.physics_cate4,
-        "viewMethod": "LIST",
-        "sortMethod": context.sort_method,
+        "page": page,
         "listCount": list_count,
-        "group": context.group,
-        "depth": context.depth,
-        "brandName": "",
-        "makerName": "",
-        "searchOptionName": "",
-        "sDiscountProductRate": context.discount_product_rate,
-        "sInitialPriceDisplay": context.initial_price_display,
-        "sPowerLinkKeyword": context.power_link_keyword,
-        "oCurrentCategoryCode": context.current_category_code,
-        "sMallMinPriceDisplayYN": context.mall_min_price_display_yn,
-        "quickDeliveryCategoryYN": context.quick_delivery_category_yn,
-        "quickDeliveryDisplay": context.quick_delivery_display,
-        "priceUnitSort": context.price_unit_sort,
-        "priceUnitSortOrder": context.price_unit_sort_order,
-        "simpleDescriptionDisplayYN": context.simple_description_display_yn,
-        "simpleDescriptionOpen": context.simple_description_open,
-        "sProductListApi": context.product_list_api,
-        "listPackageType": context.package_type,
-        "categoryMappingCode": context.category_mapping_code,
-        "priceUnit": context.price_unit,
-        "priceUnitValue": context.price_unit_value,
-        "priceUnitClass": context.price_unit_class,
-        "cmRecommendSort": context.cm_recommend_sort,
-        "cmRecommendSortDefault": context.cm_recommend_sort_default,
-        "bundleImagePreview": context.bundle_image_preview,
-        "nPackageLimit": context.package_limit,
-        "bMakerDisplayYN": context.maker_display_yn,
-        "dnwSwitchOn": context.dnw_switch_yn,
-        "isDpgZoneUICategory": context.dpg_zone_category,
-        "isAssemblyGalleryCategory": context.assembly_gallery_category,
-        "addDelivery": context.add_delivery,
-        "coupangMemberSort": context.coupang_member_sort,
-        "coupangMemberSortLayerType": context.coupang_member_sort_layer_type,
+        "sortMethod": sort_method or context.sort_method or "BEST",
+        "viewMethod": "LIST",
+        "searchMaker": optional(search_maker),
+        "searchBrand": UNDEFINED,
+        "searchAttributeValue": optional(search_attribute_value(context.search_attributes)),
+        "priceRangeMinPrice": optional(price_min),
+        "priceRangeMaxPrice": optional(price_max),
+        "innerSearchKeyword": UNDEFINED,
+        "innerDetailSearchKeyword": UNDEFINED,
+        "registerDateRange": UNDEFINED,
+        "sDiscountProductRate": UNDEFINED,
+        "zeroPriceYN": "Y",
+        "addDelivery": context.add_delivery or "N",
+        "physicsCate1": cate(context.physics_cate1),
+        "physicsCate2": cate(context.physics_cate2),
+        "physicsCate3": cate(context.physics_cate3),
+        "physicsCate4": cate(context.physics_cate4),
+        "group": int(context.group),
+        "depth": int(context.depth),
+        "bSearchOptionMultiCategoryYN": "N",
+        "finderAttributeValue": UNDEFINED,
+        "bGamingNotebookFinderCategory": UNDEFINED,
+        "sCompanyCategoryYN": "N",
     }
+
+
+def list_page_from_result(result, add_delivery: bool) -> ListPage:
+    data = result.get("data") if isinstance(result, dict) else None
+    if not isinstance(data, dict) or not result.get("success"):
+        raise CrawlerError(f"Danawa product list failed: {str(result)[:200]}")
+    pagination = data.get("pagination") or {}
+    total = data.get("totalCount", pagination.get("totalCount"))
+    return ListPage(
+        products=tuple(data.get("products") or ()),
+        total_count=int(total) if total is not None else None,
+        has_next=bool(pagination.get("hasNextPage")),
+        add_delivery=add_delivery,
+    )
+
+
+def list_page_url(referer: str) -> str:
+    """서버 액션을 보내는 주소 = 브라우저 주소창의 목록 주소(/list/?cate=..)."""
+    cate = parse_qs(urlparse(referer).query).get("cate", [""])[0]
+    return f"{BASE_URL}/list/?cate={cate}"
 
 
 def fetch_ajax_product_list(
@@ -524,30 +640,13 @@ def fetch_ajax_product_list(
     price_min: int | None = None,
     price_max: int | None = None,
     sort_method: str | None = None,
-) -> str:
-    payload = ajax_payload(context, page, list_count)
-    if sort_method:
-        payload["sortMethod"] = sort_method
-    if price_min is not None:
-        payload["priceRangeMinPrice"] = price_min
-    if price_max is not None:
-        payload["priceRangeMaxPrice"] = price_max
-    # 필터는 같은 이름(searchAttributeValue[])으로 여러 개 보낼 수 있어서 (이름, 값) 목록으로 보낸다
-    data = list(payload.items()) + [("searchAttributeValue[]", value) for value in context.search_attributes]
-
-    response = session.post(
-        f"{BASE_URL}/list/ajax/getProductList.ajax.php",
-        data=data,
-        headers={
-            "Referer": referer,
-            "X-Requested-With": "XMLHttpRequest",
-        },
-        timeout=timeout,
-    )
-    response.raise_for_status()
-    if not response.encoding:
-        response.encoding = response.apparent_encoding
-    return response.text
+    search_maker: str | None = None,
+) -> ListPage:
+    """목록 한 페이지. (이름은 옛 getProductList.ajax.php 시절 그대로 — 그 주소는 2026-11 부터 404 라
+    지금은 Next.js 서버 액션 fetchProductList 를 부른다.)"""
+    payload = action_payload(context, page, list_count, sort_method, price_min, price_max, search_maker)
+    result = call_server_action(session, list_page_url(referer), "list", LIST_ACTION, [payload], timeout)
+    return list_page_from_result(result, context.add_delivery == "Y")
 
 
 def product_code_from_node(node) -> str | None:
@@ -712,7 +811,55 @@ def extract_price(node) -> tuple[int | None, str]:
     return min(candidates, key=lambda item: item[0])
 
 
-def parse_products(html: str, category: Category, collected_at: str) -> list[Product]:
+def price_from_list_api(price: dict | None, add_delivery: bool) -> tuple[int | None, str]:
+    value = (price or {}).get("total" if add_delivery else "min")
+    if not isinstance(value, int) or value <= 100:
+        return None, "가격없음"
+    return value, f"{value:,}원"
+
+
+def option_name(value) -> str:
+    return html_unescape(str(value or ""))
+
+
+def products_from_list_page(page: ListPage, category: Category, collected_at: str) -> list[Product]:
+    """새 목록 상품 -> Product. 용량·색상별 묶음(bundleProductList)은 옛 목록처럼 옵션마다 한 줄,
+    이름은 '기본 이름 (옵션)' (예: ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (32GB))."""
+    products: dict[str, Product] = {}
+
+    def add(code, name: str, price: dict | None, link: dict | None) -> None:
+        code = str(code or "")
+        if not code.isdigit() or not name:
+            return
+        value, price_text = price_from_list_api(price, page.add_delivery)
+        url = (link or {}).get("product") or f"{BASE_URL}/info/?pcode={code}"
+        product = Product(category=category.slug, product_code=code, product_name=name, price=value,
+                          price_text=price_text, product_url=url, collected_at=collected_at)
+        existing = products.get(code)
+        if existing is None or (value is not None and (existing.price is None or value < existing.price)):
+            products[code] = product
+
+    for item in page.products:
+        # 이름은 HTML 기호로 온다(&amp; 등). 옛 목록은 화면 글자를 읽어서 '&' 였다
+        base_name = normalize_space(html_unescape(str((item.get("name") or {}).get("full") or "")))
+        bundles = item.get("bundleProductList") or []
+        if not bundles:
+            # 옵션이 하나뿐인 상품도 옛 목록처럼 옵션을 이름에 붙인다 (예: TeamGroup DDR4-2666 Elite (8GB))
+            add(item.get("productCode"), exact_name_with_option(base_name, option_name(item.get("productBundleName"))),
+                item.get("price"), item.get("link"))
+            continue
+        for bundle in bundles:
+            add(bundle.get("productCode"), exact_name_with_option(base_name, option_name(bundle.get("bundleName"))),
+                bundle.get("price"), bundle.get("link"))
+        if str(item.get("productCode")) not in {str(bundle.get("productCode")) for bundle in bundles}:
+            add(item.get("productCode"), exact_name_with_option(base_name, option_name(item.get("productBundleName"))),
+                item.get("price"), item.get("link"))
+    return list(products.values())
+
+
+def parse_products(html: str | ListPage, category: Category, collected_at: str) -> list[Product]:
+    if isinstance(html, ListPage):
+        return products_from_list_page(html, category, collected_at)
     soup = BeautifulSoup(html, "html.parser")
     nodes = soup.select("li[id^='productItem']")
     products: dict[str, Product] = {}
@@ -758,24 +905,22 @@ def move_page_numbers(html: str) -> list[int]:
     return sorted(numbers)
 
 
-def has_next_page(html: str, current_page: int) -> bool:
+def has_next_page(html: str | ListPage, current_page: int) -> bool:
+    if isinstance(html, ListPage):
+        return html.has_next
     return any(page > current_page for page in move_page_numbers(html))
 
 
-def make_session() -> requests.Session:
-    session = requests.Session()
-    retry_adapter = make_retry_adapter()
-    session.mount("https://", retry_adapter)
-    session.mount("http://", retry_adapter)
-    session.headers.update(
-        {
-            "User-Agent": DEFAULT_USER_AGENT,
+def make_session() -> browser_session.Session:
+    # 다나와(Akamai)가 requests 의 TLS 지문을 403 으로 막아서 크롬을 흉내 내는 curl_cffi 세션 (session.py)
+    return browser_session.make_session(
+        retries=REQUEST_RETRIES,
+        backoff=REQUEST_BACKOFF,
+        headers={
             "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Referer": "https://www.danawa.com/",
-        }
+        },
     )
-    return session
 
 
 def first_price_for_sort(
@@ -802,6 +947,17 @@ def first_price_for_sort(
     return None
 
 
+def listed_prices(html: str | ListPage, products: list[Product]) -> dict[str, int | None]:
+    """목록 한 페이지에 실린 상품(대표 상품) 코드 -> 가격."""
+    if isinstance(html, ListPage):
+        return {
+            str(item.get("productCode")): price_from_list_api(item.get("price"), html.add_delivery)[0]
+            for item in html.products
+            if str(item.get("productCode") or "").isdigit()
+        }
+    return {product.product_code: product.price for product in products}
+
+
 def merge_products(target: dict[str, Product], products: Iterable[Product]) -> int:
     before = len(target)
     for product in products:
@@ -826,6 +982,7 @@ def crawl_price_segment(
     timeout: int,
 ) -> SegmentResult:
     segment_products: dict[str, Product] = {}
+    segment_listed: dict[str, int | None] = {}
     page = category.start_page
     total_count: int | None = None
     stopped_on_duplicate = False
@@ -847,6 +1004,7 @@ def crawl_price_segment(
 
         products = parse_products(html, category, collected_at)
         new_count = merge_products(segment_products, products)
+        segment_listed.update(listed_prices(html, products))
         print(
             f"[{category.slug}] price {price_range.label()} page {page}: "
             f"{len(products)} products, {new_count} new, {len(segment_products)} segment total"
@@ -869,6 +1027,7 @@ def crawl_price_segment(
         total_count=total_count,
         pages=page,
         stopped_on_duplicate=stopped_on_duplicate,
+        listed=segment_listed,
     )
 
 
@@ -936,8 +1095,8 @@ def count_price_range(
     return total_count_from_html(html)
 
 
-def split_price_range(price_range: PriceRange, products: list[Product]) -> tuple[PriceRange, PriceRange] | None:
-    prices = [product.price for product in products if product.price is not None]
+def split_price_range(price_range: PriceRange, listed_prices: Iterable[int | None]) -> tuple[PriceRange, PriceRange] | None:
+    prices = [price for price in listed_prices if price is not None]
     if not prices or price_range.min_price >= price_range.max_price:
         return None
 
@@ -1000,9 +1159,9 @@ def crawl_category_by_price(
         merge_products(category_products, result.products)
 
         expected = result.total_count
-        collected = len(result.products)
+        collected = len(result.listed)
         if expected is not None and collected < expected:
-            split = split_price_range(price_range, result.products)
+            split = split_price_range(price_range, result.listed.values())
             if split is None:
                 print(
                     f"[{category.slug}] warning: price {price_range.label()} returned "
@@ -1016,12 +1175,8 @@ def crawl_category_by_price(
                 f"{left.label()} and {right.label()}"
             )
             left_expected = count_price_range(session, context, left, referer_url, timeout)
-            left_collected = len(
-                {
-                    product.product_code
-                    for product in result.products
-                    if product.price is not None and left.min_price <= product.price <= left.max_price
-                }
+            left_collected = sum(
+                1 for price in result.listed.values() if price is not None and left.min_price <= price <= left.max_price
             )
             if left_expected is None or left_collected < left_expected:
                 pending.insert(0, left)

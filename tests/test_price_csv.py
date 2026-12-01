@@ -1,6 +1,7 @@
 import csv
 import tempfile
 import unittest
+from unittest import mock
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -16,14 +17,26 @@ class PriceCsvTests(unittest.TestCase):
         self.assertEqual(timedelta(hours=9), datetime.fromisoformat(timestamp).utcoffset())
 
     def test_make_session_retries_get_and_post_requests(self):
+        # 2026-12 부터 curl_cffi 세션(session.py)이 requests 의 재시도 어댑터 대신 직접 다시 시도한다
         session = make_session()
-        retry = session.adapters["https://"].max_retries
+        self.assertEqual(session.retries, REQUEST_RETRIES)
+        busy, ok = mock.Mock(status_code=503, headers={}), mock.Mock(status_code=200, headers={}, encoding="utf-8")
+        with mock.patch.object(session._session, "request", side_effect=[busy, busy, ok]) as request,                 mock.patch("danawa_crawler.session.time.sleep"):
+            self.assertIs(session.post("https://prod.danawa.com/x", data=b"{}"), ok)
+            self.assertEqual(request.call_count, 3)
+            self.assertEqual(request.call_args.args[0], "POST")
+        with mock.patch.object(session._session, "request", side_effect=[busy] * (REQUEST_RETRIES + 1)) as request,                 mock.patch("danawa_crawler.session.time.sleep"):
+            self.assertIs(session.get("https://prod.danawa.com/x"), busy)   # 마지막 응답은 그대로 (raise_for_status 는 부르는 쪽)
+            self.assertEqual(request.call_count, REQUEST_RETRIES + 1)
 
-        self.assertEqual(retry.total, REQUEST_RETRIES)
-        self.assertIn("GET", retry.allowed_methods)
-        self.assertIn("POST", retry.allowed_methods)
-        self.assertIn(429, retry.status_forcelist)
-        self.assertIn(503, retry.status_forcelist)
+    def test_session_retries_connection_errors_then_gives_up(self):
+        from curl_cffi.requests.exceptions import ConnectionError as CffiConnectionError
+        from danawa_crawler.session import RequestException, make_session as make_browser_session
+        session = make_browser_session(retries=2)
+        with mock.patch.object(session._session, "request", side_effect=CffiConnectionError("reset")) as request,                 mock.patch("danawa_crawler.session.time.sleep"):
+            with self.assertRaises(RequestException):
+                session.get("https://prod.danawa.com/x")
+            self.assertEqual(request.call_count, 3)
 
     def test_write_latest_keeps_only_base_and_recent_date_columns(self):
         with tempfile.TemporaryDirectory() as tmp_dir:

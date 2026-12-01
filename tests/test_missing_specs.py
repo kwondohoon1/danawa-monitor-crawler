@@ -1,6 +1,8 @@
 import csv
 import tempfile
 import unittest
+
+from curl_cffi.requests.exceptions import ConnectionError as CffiConnectionError
 from pathlib import Path
 from unittest import mock
 
@@ -93,7 +95,8 @@ class PartialFailureTests(unittest.TestCase):
     def test_probe_waits_then_gives_up(self):
         calls = []
         session = mock.Mock()
-        session.get.side_effect = component_specs.requests.ConnectTimeout("blocked")
+        # curl_cffi 세션(2026-12~)이 내는 연결 오류
+        session.get.side_effect = CffiConnectionError("blocked")
         with mock.patch.object(component_specs, "get_session", lambda: session), mock.patch.object(component_specs.time, "sleep", calls.append):
             ok = component_specs.probe(COMPONENTS["gpu"], component_specs.ComponentInput(0, "1", "x", "https://prod.danawa.com/info/?pcode=1"), 5, waits=(0, 1, 2))
         self.assertFalse(ok)

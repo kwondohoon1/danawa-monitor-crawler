@@ -5,12 +5,12 @@ from pathlib import Path
 from unittest import mock
 
 from danawa_crawler import core
-from danawa_crawler.core import Category, Product, ajax_payload, fetch_list_context
+from danawa_crawler.core import Category, Product, action_payload, fetch_list_context
 
 
 def make_context(add_delivery: str = "N") -> core.DanawaListContext:
     fields = {name: "" for name in core.DanawaListContext.__dataclass_fields__}
-    fields["add_delivery"] = add_delivery
+    fields.update(add_delivery=add_delivery, group="11", depth="2", search_attributes=())
     return core.DanawaListContext(**fields)
 
 
@@ -21,14 +21,14 @@ class AddDeliveryTests(unittest.TestCase):
         with mock.patch.object(core, "fetch_with_requests", return_value="<html></html>"), \
                 mock.patch.object(core, "parse_list_context", return_value=make_context("N")):
             context = fetch_list_context(category, 90, 5)
-        self.assertEqual(ajax_payload(context, 1, 90)["addDelivery"], "Y")
+        self.assertEqual(action_payload(context, 1, 90)["addDelivery"], "Y")
 
     def test_plain_category_keeps_page_setting(self):
         category = Category(slug="monitor", name="모니터", url="https://prod.danawa.com/list/?cate=112757")
         with mock.patch.object(core, "fetch_with_requests", return_value="<html></html>"), \
                 mock.patch.object(core, "parse_list_context", return_value=make_context("N")):
             context = fetch_list_context(category, 90, 5)
-        self.assertEqual(ajax_payload(context, 1, 90)["addDelivery"], "N")
+        self.assertEqual(action_payload(context, 1, 90)["addDelivery"], "N")
 
     def test_main_writes_separate_shipping_files(self):
         seen = []
