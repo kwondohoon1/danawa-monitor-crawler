@@ -6,35 +6,26 @@ CPU, 그래픽카드, 메인보드, RAM, SSD, HDD, 쿨러, 케이스, 파워는 
 각 카테고리는 서로 다른 GitHub Actions에서 따로 수집합니다.
 
 <!-- hourly-prices:start -->
-## 그래픽카드 · RAM · SSD 시간대별 가격 (오늘: 2026-11-24)
+## 그래픽카드 · RAM · SSD 시간대별 가격 (오늘: 2026-12-01)
 
 07:00~18:00 KST 매시 정각에 다나와 최저가를 수집합니다. 링크를 누르면 그 시간에 수집한 가격 CSV가 열립니다.
 
-[그래픽카드 오늘 시간대별 모아보기](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/gpu.csv) · [RAM 오늘 시간대별 모아보기](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/ram.csv) · [SSD 오늘 시간대별 모아보기](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/ssd.csv)
+[그래픽카드 오늘 시간대별 모아보기](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-12-01/gpu.csv) · [RAM 오늘 시간대별 모아보기](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-12-01/ram.csv) · [SSD 오늘 시간대별 모아보기](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-12-01/ssd.csv)
 
 | 시간 | 수집 시각 | 그래픽카드 | RAM | SSD |
 |---|---|---|---|---|
-| 07:00 | 07:00 | [850개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/gpu_07.csv) | [1,012개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/ram_07.csv) | [1,781개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/ssd_07.csv) |
-| 08:00 | 08:00 | [850개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/gpu_08.csv) | [1,012개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/ram_08.csv) | [1,781개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/ssd_08.csv) |
-| 09:00 | 09:00 | [850개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/gpu_09.csv) | [1,011개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/ram_09.csv) | [1,791개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/ssd_09.csv) |
-| 10:00 | 10:00 | [850개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/gpu_10.csv) | [1,013개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/ram_10.csv) | [1,824개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/ssd_10.csv) |
-| 11:00 | 11:00 | [850개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/gpu_11.csv) | [1,013개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/ram_11.csv) | [1,825개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-24/ssd_11.csv) |
-| 12:00 | 대기 | — | — | — |
-| 13:00 | 대기 | — | — | — |
-| 14:00 | 대기 | — | — | — |
-| 15:00 | 대기 | — | — | — |
-| 16:00 | 대기 | — | — | — |
-| 17:00 | 대기 | — | — | — |
+| 07:00 | 미수집 | — | — | — |
+| 08:00 | 미수집 | — | — | — |
+| 09:00 | 미수집 | — | — | — |
+| 10:00 | 미수집 | — | — | — |
+| 11:00 | 미수집 | — | — | — |
+| 12:00 | 미수집 | — | — | — |
+| 13:00 | 미수집 | — | — | — |
+| 14:00 | 미수집 | — | — | — |
+| 15:00 | 미수집 | — | — | — |
+| 16:00 | 미수집 | — | — | — |
+| 17:00 | 17:05 | [853개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-12-01/gpu_17.csv) | [1,032개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-12-01/ram_17.csv) | [1,834개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-12-01/ssd_17.csv) |
 | 18:00 | 대기 | — | — | — |
-
-지난 7일 시간대별 기록:
-
-- 2026-11-23: [그래픽카드](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-23/gpu.csv) · [RAM](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-23/ram.csv) · [SSD](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-23/ssd.csv)
-- 2026-11-22: [그래픽카드](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-22/gpu.csv) · [RAM](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-22/ram.csv) · [SSD](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-22/ssd.csv)
-- 2026-11-21: [그래픽카드](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-21/gpu.csv) · [RAM](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-21/ram.csv) · [SSD](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-21/ssd.csv)
-- 2026-11-20: [그래픽카드](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-20/gpu.csv) · [RAM](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-20/ram.csv) · [SSD](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-20/ssd.csv)
-- 2026-11-19: [그래픽카드](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-19/gpu.csv) · [RAM](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-19/ram.csv) · [SSD](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-19/ssd.csv)
-- 2026-11-18: [그래픽카드](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-18/gpu.csv) · [RAM](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-18/ram.csv) · [SSD](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-11-18/ssd.csv)
 <!-- hourly-prices:end -->
 
 ## 가격정보 바로가기
