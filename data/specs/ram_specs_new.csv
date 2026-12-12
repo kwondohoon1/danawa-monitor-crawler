@@ -1,5 +1,5 @@
 ﻿collected_at,product_code,product_name,product_url,usage,generation,capacity,speed,timing,voltage,module_count,heatsink,led_color,height,features,full_spec,registration_month,fetch_status,error
-2026-12-13T07:01:15+09:00,125877960,AGI DDR5-6000 CL36 TURBOSPRINT UD858 RGB 블랙 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=125877960&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-13T07:01:15+09:00,125878770,AGI DDR5-6000 CL36 TURBOSPRINT UD858 RGB 화이트 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=125878770&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-13T07:01:15+09:00,101667029,Apacer 노트북 DDR5-5600 CL46 (32GB),https://prod.danawa.com/info/?pcode=101667029&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-13T07:01:15+09:00,125873316,삼성전자 노트북 DDR5-5600 중고 (24GB),https://prod.danawa.com/info/?pcode=125873316&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-13T08:01:28+09:00,125877960,AGI DDR5-6000 CL36 TURBOSPRINT UD858 RGB 블랙 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=125877960&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-13T08:01:28+09:00,125878770,AGI DDR5-6000 CL36 TURBOSPRINT UD858 RGB 화이트 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=125878770&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-13T08:01:28+09:00,101667029,Apacer 노트북 DDR5-5600 CL46 (32GB),https://prod.danawa.com/info/?pcode=101667029&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-13T08:01:28+09:00,125873316,삼성전자 노트북 DDR5-5600 중고 (24GB),https://prod.danawa.com/info/?pcode=125873316&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
