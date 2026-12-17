@@ -128,6 +128,11 @@ class Product:
     price_text: str
     product_url: str
     collected_at: str
+    # 목록 응답에 같이 오는 대표 사진(쿼리 뺀 원본 주소)과 스펙 요약. 부품 카탈로그(catalog.py)에만 쓴다.
+    image_url: str = ""
+    spec: str = ""
+    # 색상·용량 옵션은 자기 사진이 비어 와서 대표 상품 사진을 빌려 쓴다 — 색이 다를 수 있다는 표시
+    image_from_parent: bool = False
 
 
 @dataclass(frozen=True)
@@ -827,14 +832,16 @@ def products_from_list_page(page: ListPage, category: Category, collected_at: st
     이름은 '기본 이름 (옵션)' (예: ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (32GB))."""
     products: dict[str, Product] = {}
 
-    def add(code, name: str, price: dict | None, link: dict | None) -> None:
+    def add(code, name: str, price: dict | None, link: dict | None,
+            image: str = "", spec: str = "", from_parent: bool = False) -> None:
         code = str(code or "")
         if not code.isdigit() or not name:
             return
         value, price_text = price_from_list_api(price, page.add_delivery)
         url = (link or {}).get("product") or f"{BASE_URL}/info/?pcode={code}"
         product = Product(category=category.slug, product_code=code, product_name=name, price=value,
-                          price_text=price_text, product_url=url, collected_at=collected_at)
+                          price_text=price_text, product_url=url, collected_at=collected_at,
+                          image_url=image, spec=spec, image_from_parent=from_parent and bool(image))
         existing = products.get(code)
         if existing is None or (value is not None and (existing.price is None or value < existing.price)):
             products[code] = product
@@ -842,19 +849,39 @@ def products_from_list_page(page: ListPage, category: Category, collected_at: st
     for item in page.products:
         # 이름은 HTML 기호로 온다(&amp; 등). 옛 목록은 화면 글자를 읽어서 '&' 였다
         base_name = normalize_space(html_unescape(str((item.get("name") or {}).get("full") or "")))
+        image = list_image_url(item.get("image"))
+        spec = list_spec_text(item.get("description"))
         bundles = item.get("bundleProductList") or []
         if not bundles:
             # 옵션이 하나뿐인 상품도 옛 목록처럼 옵션을 이름에 붙인다 (예: TeamGroup DDR4-2666 Elite (8GB))
             add(item.get("productCode"), exact_name_with_option(base_name, option_name(item.get("productBundleName"))),
-                item.get("price"), item.get("link"))
+                item.get("price"), item.get("link"), image, spec)
             continue
         for bundle in bundles:
+            # 옵션은 사진이 비어 온다 → 목록에 보이는 옵션(대표 상품)만 그 사진이 자기 사진이다
+            own = list_image_url(bundle.get("image"))
+            is_listed = str(bundle.get("productCode")) == str(item.get("productCode"))
             add(bundle.get("productCode"), exact_name_with_option(base_name, option_name(bundle.get("bundleName"))),
-                bundle.get("price"), bundle.get("link"))
+                bundle.get("price"), bundle.get("link"), own or image, spec, not own and not is_listed)
         if str(item.get("productCode")) not in {str(bundle.get("productCode")) for bundle in bundles}:
             add(item.get("productCode"), exact_name_with_option(base_name, option_name(item.get("productBundleName"))),
-                item.get("price"), item.get("link"))
+                item.get("price"), item.get("link"), image, spec)
     return list(products.values())
+
+
+def list_image_url(image) -> str:
+    """목록 응답의 image.url 에서 크기 조절 쿼리(?shrink=130:130&_v=…)를 뗀 원본 주소."""
+    url = str((image or {}).get("url") or "") if isinstance(image, dict) else ""
+    return url.split("?", 1)[0].strip()
+
+
+def list_spec_text(description) -> str:
+    """목록 응답의 description.pc.raw (스펙 요약 한 줄). 글자로 오면 그대로."""
+    if isinstance(description, dict):
+        pc = description.get("pc")
+        raw = pc.get("raw") if isinstance(pc, dict) else ""
+        return normalize_space(html_unescape(str(raw or "")))
+    return normalize_space(html_unescape(str(description or "")))
 
 
 def parse_products(html: str | ListPage, category: Category, collected_at: str) -> list[Product]:
@@ -1564,6 +1591,15 @@ def main(argv: list[str] | None = None) -> int:
     write_combined = not args.skip_combined and not args.add_delivery
     write_latest(output_dir, products_by_category, collected_date, args.history_days, write_combined)
     write_history(output_dir, products_by_category, collected_date, args.history_file_days)
+    if not args.add_delivery:
+        # 부품 카탈로그(사진 주소·스펙 요약). 배송비 포함 목록(_ship)은 같은 상품이라 건너뛴다.
+        # 가격 수집이 본업이라 여기서 무엇이 터져도 가격 파일은 그대로 저장되게 둔다.
+        try:
+            from danawa_crawler.catalog import write_catalog
+
+            write_catalog(output_dir, products_by_category, collected_date)
+        except Exception as error:  # noqa: BLE001
+            print(f"catalog write failed: {error}", file=sys.stderr)
 
     total = sum(len(products) for products in products_by_category.values())
     print(f"Saved {total} products to {output_dir}")

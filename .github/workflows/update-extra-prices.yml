@@ -77,6 +77,21 @@ jobs:
 
           python scripts/update_new_products.py "${args[@]}"
 
+      - name: Fill catalog color-option images
+        # 부품 카탈로그(data/catalog)의 색상 옵션 사진 — 실패해도 가격 커밋은 해야 하므로 계속 진행
+        continue-on-error: true
+        run: |
+          if [[ "$TARGET_CATEGORY" == "all" ]]; then
+            categories=(cpu motherboard hdd cooler case power)
+          else
+            categories=("$TARGET_CATEGORY")
+          fi
+          args=()
+          for category in "${categories[@]}"; do
+            args+=(--category "$category")
+          done
+          python scripts/fill_catalog_variant_images.py "${args[@]}" --limit 200
+
       - name: Commit CSV changes
         run: |
           if [[ "$TARGET_CATEGORY" == "all" ]]; then
@@ -90,6 +105,10 @@ jobs:
           paths=()
           for category in "${categories[@]}"; do
             paths+=("data/latest/${category}.csv" "data/history/${category}_price_history.csv" "data/new_products/${category}.csv" "data/state/known_products/${category}.csv")
+            # 부품 카탈로그는 쓰기에 실패하면 없을 수 있다 — 없는 경로를 git add 하면 커밋 전체가 실패한다
+            if [[ -e "data/catalog/${category}.csv" ]]; then
+              paths+=("data/catalog/${category}.csv")
+            fi
           done
 
           if [[ -n "$(git status --porcelain -- "${paths[@]}")" ]]; then

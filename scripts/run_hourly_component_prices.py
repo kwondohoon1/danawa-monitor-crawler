@@ -71,6 +71,9 @@ def commit_and_push(categories: list[str], message: str) -> None:
             f"data/new_products/{category}.csv",
             f"data/state/known_products/{category}.csv",
         ]
+        # 부품 카탈로그(사진 주소·스펙 요약) — 쓰기에 실패했으면 파일이 없을 수 있어 있을 때만
+        if (ROOT / f"data/catalog/{category}.csv").exists():
+            paths.append(f"data/catalog/{category}.csv")
     run(["git", "add", "-A", "--", *paths])
     if run(["git", "diff", "--cached", "--quiet"], check=False).returncode == 0:
         print("No CSV changes", flush=True)
