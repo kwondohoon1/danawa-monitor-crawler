@@ -1,50 +1,50 @@
 ﻿collected_at,product_code,product_name,product_url,form_factor,interface,capacity,nand,dram,controller,seq_read,seq_write,read_iops,write_iops,tbw,mtbf,warranty,heatsink,full_spec,registration_month,fetch_status,error
-2026-12-19T16:01:09+09:00,6476438,ADATA Ultimate SU800 (256GB),https://prod.danawa.com/info/?pcode=6476438&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,101725148,AGI AI238 M.2 SATA (256GB),https://prod.danawa.com/info/?pcode=101725148&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,122680508,AGI AI858 M.2 NVMe (1TB),https://prod.danawa.com/info/?pcode=122680508&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,78714884,BIWIN Black Opal NV7400 M.2 NVMe 해외구매 (2TB),https://prod.danawa.com/info/?pcode=78714884&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,5902358,COLORFUL SL300 ONYX Q (128GB),https://prod.danawa.com/info/?pcode=5902358&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,103125200,M.2 SSD 고정용 나사 (24개입),https://prod.danawa.com/info/?pcode=103125200&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,95520671,MSI SPATIUM M470 PRO M.2 NVMe 해외구매 (2TB),https://prod.danawa.com/info/?pcode=95520671&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,3962501,MiSD T250 SLC (512GB),https://prod.danawa.com/info/?pcode=3962501&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,14929133,PATRIOT P300 M.2 NVMe 해외구매 (128GB),https://prod.danawa.com/info/?pcode=14929133&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,13137641,PNY CS1031 Gen3 M.2 NVMe 제이씨현 (512GB),https://prod.danawa.com/info/?pcode=13137641&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,126136272,PNY CS2243 M.2 NVMe 제이씨현 (1TB),https://prod.danawa.com/info/?pcode=126136272&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,122683875,Sandisk Optimus GX 7100M M.2 2230 NVMe 해외구매 (2TB),https://prod.danawa.com/info/?pcode=122683875&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,109596038,Seagate 바라쿠다 520 M.2 NVMe 해외구매 (1024GB),https://prod.danawa.com/info/?pcode=109596038&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,73949033,Seagate 바라쿠다 530 M.2 NVMe 해외구매 (1TB),https://prod.danawa.com/info/?pcode=73949033&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,122625393,Seagate 바라쿠다 530 M.2 NVMe 해외구매 (2TB),https://prod.danawa.com/info/?pcode=122625393&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,109682216,Seagate 바라쿠다 SATA SSD 해외구매 (1TB),https://prod.danawa.com/info/?pcode=109682216&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,100619537,SilverStone SST-ECM40 해외구매,https://prod.danawa.com/info/?pcode=100619537&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,96582107,TWSC CUSU CV3500 M.2 NVMe (512GB),https://prod.danawa.com/info/?pcode=96582107&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,7911874,TeamGroup MS30 M.2 SATA (128GB),https://prod.danawa.com/info/?pcode=7911874&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,124168193,Union Memory AM6B0 M.2 NVMe 벌크 (512GB),https://prod.danawa.com/info/?pcode=124168193&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,64466078,Western Digital WD BLACK SN850X M.2 NVMe 해외구매 (8TB),https://prod.danawa.com/info/?pcode=64466078&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,62176130,Western Digital WD Blue SN5000 M.2 NVMe (4TB),https://prod.danawa.com/info/?pcode=62176130&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,95000072,Western Digital WD GREEN SSD (250GB),https://prod.danawa.com/info/?pcode=95000072&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,117230275,라이트컴 Coms HDD 케이스 (3.5인치) (블루(A3996)),https://prod.danawa.com/info/?pcode=117230275&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,112347171,라이트컴 Coms HDD 케이스 (3.5인치) (화이트(A3995)),https://prod.danawa.com/info/?pcode=112347171&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,5615315,라인업시스템 LANSTAR M.2 to PCIe 카드 (LS-PCIE-M2SATA),https://prod.danawa.com/info/?pcode=5615315&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,124180364,마이크론 Crucial E100 M.2 NVMe 병행수입 (1TB),https://prod.danawa.com/info/?pcode=124180364&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,18917510,마이크론 Crucial P3 Plus M.2 NVMe 해외구매 (500GB),https://prod.danawa.com/info/?pcode=18917510&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,91039202,마이크론 Crucial P510 M.2 NVMe 아스크텍 (2TB),https://prod.danawa.com/info/?pcode=91039202&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,41264228,마이크론 Crucial T705 M.2 NVMe 대원씨티에스 (2TB),https://prod.danawa.com/info/?pcode=41264228&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,71427998,마이크론 Crucial T705 히트싱크 화이트 에디션 M.2 NVMe 대원씨티에스 (2TB),https://prod.danawa.com/info/?pcode=71427998&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,65357192,비즈텍 TREAVE VN200 M.2 NVMe (256GB),https://prod.danawa.com/info/?pcode=65357192&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,6476438,ADATA Ultimate SU800 (256GB),https://prod.danawa.com/info/?pcode=6476438&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,101725148,AGI AI238 M.2 SATA (256GB),https://prod.danawa.com/info/?pcode=101725148&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,122680508,AGI AI858 M.2 NVMe (1TB),https://prod.danawa.com/info/?pcode=122680508&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,78714884,BIWIN Black Opal NV7400 M.2 NVMe 해외구매 (2TB),https://prod.danawa.com/info/?pcode=78714884&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,5902358,COLORFUL SL300 ONYX Q (128GB),https://prod.danawa.com/info/?pcode=5902358&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,103125200,M.2 SSD 고정용 나사 (24개입),https://prod.danawa.com/info/?pcode=103125200&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,95520671,MSI SPATIUM M470 PRO M.2 NVMe 해외구매 (2TB),https://prod.danawa.com/info/?pcode=95520671&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,3962501,MiSD T250 SLC (512GB),https://prod.danawa.com/info/?pcode=3962501&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,14929133,PATRIOT P300 M.2 NVMe 해외구매 (128GB),https://prod.danawa.com/info/?pcode=14929133&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,13137641,PNY CS1031 Gen3 M.2 NVMe 제이씨현 (512GB),https://prod.danawa.com/info/?pcode=13137641&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,126136272,PNY CS2243 M.2 NVMe 제이씨현 (1TB),https://prod.danawa.com/info/?pcode=126136272&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,122683875,Sandisk Optimus GX 7100M M.2 2230 NVMe 해외구매 (2TB),https://prod.danawa.com/info/?pcode=122683875&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,109596038,Seagate 바라쿠다 520 M.2 NVMe 해외구매 (1024GB),https://prod.danawa.com/info/?pcode=109596038&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,73949033,Seagate 바라쿠다 530 M.2 NVMe 해외구매 (1TB),https://prod.danawa.com/info/?pcode=73949033&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,122625393,Seagate 바라쿠다 530 M.2 NVMe 해외구매 (2TB),https://prod.danawa.com/info/?pcode=122625393&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,109682216,Seagate 바라쿠다 SATA SSD 해외구매 (1TB),https://prod.danawa.com/info/?pcode=109682216&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,100619537,SilverStone SST-ECM40 해외구매,https://prod.danawa.com/info/?pcode=100619537&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,96582107,TWSC CUSU CV3500 M.2 NVMe (512GB),https://prod.danawa.com/info/?pcode=96582107&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,7911874,TeamGroup MS30 M.2 SATA (128GB),https://prod.danawa.com/info/?pcode=7911874&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,124168193,Union Memory AM6B0 M.2 NVMe 벌크 (512GB),https://prod.danawa.com/info/?pcode=124168193&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,64466078,Western Digital WD BLACK SN850X M.2 NVMe 해외구매 (8TB),https://prod.danawa.com/info/?pcode=64466078&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,62176130,Western Digital WD Blue SN5000 M.2 NVMe (4TB),https://prod.danawa.com/info/?pcode=62176130&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,95000072,Western Digital WD GREEN SSD (250GB),https://prod.danawa.com/info/?pcode=95000072&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,117230275,라이트컴 Coms HDD 케이스 (3.5인치) (블루(A3996)),https://prod.danawa.com/info/?pcode=117230275&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,112347171,라이트컴 Coms HDD 케이스 (3.5인치) (화이트(A3995)),https://prod.danawa.com/info/?pcode=112347171&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,5615315,라인업시스템 LANSTAR M.2 to PCIe 카드 (LS-PCIE-M2SATA),https://prod.danawa.com/info/?pcode=5615315&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,124180364,마이크론 Crucial E100 M.2 NVMe 병행수입 (1TB),https://prod.danawa.com/info/?pcode=124180364&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,18917510,마이크론 Crucial P3 Plus M.2 NVMe 해외구매 (500GB),https://prod.danawa.com/info/?pcode=18917510&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,91039202,마이크론 Crucial P510 M.2 NVMe 아스크텍 (2TB),https://prod.danawa.com/info/?pcode=91039202&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,41264228,마이크론 Crucial T705 M.2 NVMe 대원씨티에스 (2TB),https://prod.danawa.com/info/?pcode=41264228&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,71427998,마이크론 Crucial T705 히트싱크 화이트 에디션 M.2 NVMe 대원씨티에스 (2TB),https://prod.danawa.com/info/?pcode=71427998&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,65357192,비즈텍 TREAVE VN200 M.2 NVMe (256GB),https://prod.danawa.com/info/?pcode=65357192&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
 2026-12-10T11:01:35+09:00,125756272,삼성전자 PM9C1b M.2 2230 NVMe 벌크 (1TB),https://prod.danawa.com/info/?pcode=125756272&cate=11229608,M.2 (2230),PCIe4.0x4 (64GT/s),1TB,TLC,,기타,"7,100MB/s","6,700MB/s",,,,150만,,방열판 미포함,"M.2 (2230) / PCIe4.0x4 (64GT/s) / TLC / 컨트롤러: 기타 / [성능] 순차읽기: 7,100MB/s / 순차쓰기: 6,700MB/s / [환경특성] MTBF: 150만 / 방열판 미포함 / [기타] 노트북 적출상품",2026/12,ok,
-2026-12-19T16:01:09+09:00,69656321,솔리다임 P44 Pro M.2 NVMe 벌크 (1TB),https://prod.danawa.com/info/?pcode=69656321&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,14281616,실리콘파워 Ace A55 (2TB),https://prod.danawa.com/info/?pcode=14281616&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,5592770,실리콘파워 Ace A55 (512GB),https://prod.danawa.com/info/?pcode=5592770&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,10304748,실리콘파워 P34 A60 M.2 NVMe (512GB),https://prod.danawa.com/info/?pcode=10304748&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,16909979,실리콘파워 P44 XS70 M.2 NVMe (2TB),https://prod.danawa.com/info/?pcode=16909979&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,13355192,에이서 FA100 M.2 NVMe (256GB),https://prod.danawa.com/info/?pcode=13355192&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,36709442,에이서 FA200 M.2 NVMe (1TB),https://prod.danawa.com/info/?pcode=36709442&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,126105389,에이서 FA200 M.2 NVMe (500GB),https://prod.danawa.com/info/?pcode=126105389&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,126083896,에이서 RE100 (1TB),https://prod.danawa.com/info/?pcode=126083896&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,126084400,에이서 RE100 (256GB),https://prod.danawa.com/info/?pcode=126084400&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,126084198,에이서 RE100 (512GB),https://prod.danawa.com/info/?pcode=126084198&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,12937799,엠씨케이글로벌 OUTTON MK-500 LITE M.2 2242 SATA (256GB),https://prod.danawa.com/info/?pcode=12937799&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,12937817,엠씨케이글로벌 OUTTON MK-500 LITE mSATA (512GB),https://prod.danawa.com/info/?pcode=12937817&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,78180524,키오시아 XG7 M.2 NVMe 벌크 (1TB),https://prod.danawa.com/info/?pcode=78180524&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,104625926,킹스톤 FURY Renegade G5 M.2 NVMe (8TB),https://prod.danawa.com/info/?pcode=104625926&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-19T16:01:09+09:00,46675028,킹스톤 KC3000 M.2 NVMe 해외구매 (512GB),https://prod.danawa.com/info/?pcode=46675028&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,69656321,솔리다임 P44 Pro M.2 NVMe 벌크 (1TB),https://prod.danawa.com/info/?pcode=69656321&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,14281616,실리콘파워 Ace A55 (2TB),https://prod.danawa.com/info/?pcode=14281616&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,5592770,실리콘파워 Ace A55 (512GB),https://prod.danawa.com/info/?pcode=5592770&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,10304748,실리콘파워 P34 A60 M.2 NVMe (512GB),https://prod.danawa.com/info/?pcode=10304748&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,16909979,실리콘파워 P44 XS70 M.2 NVMe (2TB),https://prod.danawa.com/info/?pcode=16909979&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,13355192,에이서 FA100 M.2 NVMe (256GB),https://prod.danawa.com/info/?pcode=13355192&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,36709442,에이서 FA200 M.2 NVMe (1TB),https://prod.danawa.com/info/?pcode=36709442&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,126105389,에이서 FA200 M.2 NVMe (500GB),https://prod.danawa.com/info/?pcode=126105389&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,126083896,에이서 RE100 (1TB),https://prod.danawa.com/info/?pcode=126083896&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,126084400,에이서 RE100 (256GB),https://prod.danawa.com/info/?pcode=126084400&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,126084198,에이서 RE100 (512GB),https://prod.danawa.com/info/?pcode=126084198&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,12937799,엠씨케이글로벌 OUTTON MK-500 LITE M.2 2242 SATA (256GB),https://prod.danawa.com/info/?pcode=12937799&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,12937817,엠씨케이글로벌 OUTTON MK-500 LITE mSATA (512GB),https://prod.danawa.com/info/?pcode=12937817&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,78180524,키오시아 XG7 M.2 NVMe 벌크 (1TB),https://prod.danawa.com/info/?pcode=78180524&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,104625926,킹스톤 FURY Renegade G5 M.2 NVMe (8TB),https://prod.danawa.com/info/?pcode=104625926&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-19T17:01:06+09:00,46675028,킹스톤 KC3000 M.2 NVMe 해외구매 (512GB),https://prod.danawa.com/info/?pcode=46675028&cate=11229608,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
