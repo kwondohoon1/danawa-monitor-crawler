@@ -1,45 +1,45 @@
 ﻿collected_at,product_code,product_name,product_url,usage,generation,capacity,speed,timing,voltage,module_count,heatsink,led_color,height,features,full_spec,registration_month,fetch_status,error
-2026-12-21T11:01:09+09:00,17020136,ADATA DDR4-3200 CL22 중고 (8GB),https://prod.danawa.com/info/?pcode=17020136&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,75938444,ADATA DDR5-6000 CL30 LANCER BLADE RGB 화이트 패키지 서린 (48GB(24Gx2)),https://prod.danawa.com/info/?pcode=75938444&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,68914628,ADATA DDR5-6000 CL30 LANCER RGB 블랙 패키지 서린 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=68914628&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,122709317,ADATA DDR5-6400 CL52 CUDIMM 파인인포 (16GB),https://prod.danawa.com/info/?pcode=122709317&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,94450280,ADATA 노트북 DDR4-3200 CL22 파인인포 (16GB),https://prod.danawa.com/info/?pcode=94450280&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,125877960,AGI DDR5-6000 CL36 TURBOSPRINT UD858 RGB 블랙 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=125877960&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,125878770,AGI DDR5-6000 CL36 TURBOSPRINT UD858 RGB 화이트 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=125878770&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,109483250,Apacer DDR4-3200 CL22 (8GB),https://prod.danawa.com/info/?pcode=109483250&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,101665346,Apacer 노트북 DDR5-5600 CL46 (16GB),https://prod.danawa.com/info/?pcode=101665346&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,95424074,BIWIN DDR5-6000 CL30 DW100 RGB 블랙 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=95424074&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,95424092,BIWIN DDR5-6000 CL30 DW100 RGB 화이트 패키지 (64GB(32Gx2)),https://prod.danawa.com/info/?pcode=95424092&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,95423957,BIWIN DDR5-6000 CL30 HX100 블랙 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=95423957&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,95423948,BIWIN DDR5-6000 CL30 HX100 블랙 패키지 (64GB(32Gx2)),https://prod.danawa.com/info/?pcode=95423948&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,95424011,BIWIN DDR5-6000 CL30 HX100 실버 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=95424011&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,95424008,BIWIN DDR5-6000 CL30 HX100 실버 패키지 (64GB(32Gx2)),https://prod.danawa.com/info/?pcode=95424008&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,6259453,CORSAIR DDR4-2666 CL16 VENGEANCE PRO RGB BLACK 패키지 (64GB(8Gx8)),https://prod.danawa.com/info/?pcode=6259453&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,5528713,CORSAIR DDR4-3000 CL16 Dominator Platinum 패키지 (128GB(16Gx8)),https://prod.danawa.com/info/?pcode=5528713&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,126106409,ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (64GB),https://prod.danawa.com/info/?pcode=126106409&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,74340050,ESSENCORE KLEVV DDR5-6400 CL52 CUDIMM 파인인포 (16GB),https://prod.danawa.com/info/?pcode=74340050&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,17931401,G.SKILL DDR5-6000 CL32 FLARE X5 J 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=17931401&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,31050695,G.SKILL 노트북 DDR5-4800 CL40 RIPJAWS (32GB),https://prod.danawa.com/info/?pcode=31050695&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,13050362,KINGMAX DDR4-3200 CL22 (8GB),https://prod.danawa.com/info/?pcode=13050362&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,123993320,Lexar 노트북 DDR5-5600 (8GB),https://prod.danawa.com/info/?pcode=123993320&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,8607236,PATRIOT DDR4-2666 CL19 SIGNATURE (16GB),https://prod.danawa.com/info/?pcode=8607236&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,95057237,PATRIOT DDR5-6000 CL28 VIPER Elite 5 ULTRA 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=95057237&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,77785742,PATRIOT DDR5-6000 CL30 VIPER Elite 5 RGB 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=77785742&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,30350996,PATRIOT DDR5-6000 CL36 VIPER VENOM RGB 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=30350996&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,30341372,PATRIOT DDR5-6000 CL36 VIPER VENOM 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=30341372&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,93501587,PATRIOT DDR5-6400 CL52 SIGNATURE CUDIMM (16GB),https://prod.danawa.com/info/?pcode=93501587&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,8160427,PATRIOT 노트북 DDR4-2666 CL19 SIGNATURE (16GB),https://prod.danawa.com/info/?pcode=8160427&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,30333851,TeamGroup DDR5-5600 CL46 Elite (32GB),https://prod.danawa.com/info/?pcode=30333851&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,6502718,Terabyte Ramonster DDR4-2666 CL19 BLACK (8GB),https://prod.danawa.com/info/?pcode=6502718&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,16411766,마이크론 Crucial 노트북 DDR4-3200 CL22 중고 (8GB),https://prod.danawa.com/info/?pcode=16411766&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,54966680,마이크론 Crucial 노트북 DDR5-5600 CL46 대원씨티에스 (16GB),https://prod.danawa.com/info/?pcode=54966680&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,105817931,비트엠 Newsync DDR5 PC5-5600 CL46 (16GB),https://prod.danawa.com/info/?pcode=105817931&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,513873,삼성전자 DDR2-800 (1GB),https://prod.danawa.com/info/?pcode=513873&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,17899709,삼성전자 DDR4-2400 ECC/REG 중고 (16GB),https://prod.danawa.com/info/?pcode=17899709&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,126195296,삼성전자 DDR5-4800 ECC/REG 중고 (16GB),https://prod.danawa.com/info/?pcode=126195296&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,126195300,삼성전자 DDR5-4800 ECC/REG 중고 (64GB),https://prod.danawa.com/info/?pcode=126195300&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,126225602,삼성전자 노트북 DDR5-4800 중고 (32GB),https://prod.danawa.com/info/?pcode=126225602&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,125873316,삼성전자 노트북 DDR5-5600 중고 (24GB),https://prod.danawa.com/info/?pcode=125873316&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,100192370,킹스톤 FURY DDR5-5600 CL36 Beast 블랙 코잇 (32GB),https://prod.danawa.com/info/?pcode=100192370&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,103753112,킹스톤 FURY 노트북 DDR5-5600 CL40 Impact 코잇 (16GB),https://prod.danawa.com/info/?pcode=103753112&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-21T11:01:09+09:00,126225396,타무즈 DDR5-5600 CL46 (64GB),https://prod.danawa.com/info/?pcode=126225396&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,17020136,ADATA DDR4-3200 CL22 중고 (8GB),https://prod.danawa.com/info/?pcode=17020136&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,75938444,ADATA DDR5-6000 CL30 LANCER BLADE RGB 화이트 패키지 서린 (48GB(24Gx2)),https://prod.danawa.com/info/?pcode=75938444&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,68914628,ADATA DDR5-6000 CL30 LANCER RGB 블랙 패키지 서린 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=68914628&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,122709317,ADATA DDR5-6400 CL52 CUDIMM 파인인포 (16GB),https://prod.danawa.com/info/?pcode=122709317&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,94450280,ADATA 노트북 DDR4-3200 CL22 파인인포 (16GB),https://prod.danawa.com/info/?pcode=94450280&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,125877960,AGI DDR5-6000 CL36 TURBOSPRINT UD858 RGB 블랙 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=125877960&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,125878770,AGI DDR5-6000 CL36 TURBOSPRINT UD858 RGB 화이트 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=125878770&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,109483250,Apacer DDR4-3200 CL22 (8GB),https://prod.danawa.com/info/?pcode=109483250&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,101665346,Apacer 노트북 DDR5-5600 CL46 (16GB),https://prod.danawa.com/info/?pcode=101665346&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,95424074,BIWIN DDR5-6000 CL30 DW100 RGB 블랙 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=95424074&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,95424092,BIWIN DDR5-6000 CL30 DW100 RGB 화이트 패키지 (64GB(32Gx2)),https://prod.danawa.com/info/?pcode=95424092&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,95423957,BIWIN DDR5-6000 CL30 HX100 블랙 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=95423957&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,95423948,BIWIN DDR5-6000 CL30 HX100 블랙 패키지 (64GB(32Gx2)),https://prod.danawa.com/info/?pcode=95423948&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,95424011,BIWIN DDR5-6000 CL30 HX100 실버 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=95424011&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,95424008,BIWIN DDR5-6000 CL30 HX100 실버 패키지 (64GB(32Gx2)),https://prod.danawa.com/info/?pcode=95424008&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,6259453,CORSAIR DDR4-2666 CL16 VENGEANCE PRO RGB BLACK 패키지 (64GB(8Gx8)),https://prod.danawa.com/info/?pcode=6259453&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,5528713,CORSAIR DDR4-3000 CL16 Dominator Platinum 패키지 (128GB(16Gx8)),https://prod.danawa.com/info/?pcode=5528713&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,126106409,ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (64GB),https://prod.danawa.com/info/?pcode=126106409&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,74340050,ESSENCORE KLEVV DDR5-6400 CL52 CUDIMM 파인인포 (16GB),https://prod.danawa.com/info/?pcode=74340050&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,17931401,G.SKILL DDR5-6000 CL32 FLARE X5 J 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=17931401&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,31050695,G.SKILL 노트북 DDR5-4800 CL40 RIPJAWS (32GB),https://prod.danawa.com/info/?pcode=31050695&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,13050362,KINGMAX DDR4-3200 CL22 (8GB),https://prod.danawa.com/info/?pcode=13050362&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,123993320,Lexar 노트북 DDR5-5600 (8GB),https://prod.danawa.com/info/?pcode=123993320&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,8607236,PATRIOT DDR4-2666 CL19 SIGNATURE (16GB),https://prod.danawa.com/info/?pcode=8607236&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,95057237,PATRIOT DDR5-6000 CL28 VIPER Elite 5 ULTRA 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=95057237&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,77785742,PATRIOT DDR5-6000 CL30 VIPER Elite 5 RGB 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=77785742&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,30350996,PATRIOT DDR5-6000 CL36 VIPER VENOM RGB 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=30350996&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,30341372,PATRIOT DDR5-6000 CL36 VIPER VENOM 패키지 (32GB(16Gx2)),https://prod.danawa.com/info/?pcode=30341372&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,93501587,PATRIOT DDR5-6400 CL52 SIGNATURE CUDIMM (16GB),https://prod.danawa.com/info/?pcode=93501587&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,8160427,PATRIOT 노트북 DDR4-2666 CL19 SIGNATURE (16GB),https://prod.danawa.com/info/?pcode=8160427&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,30333851,TeamGroup DDR5-5600 CL46 Elite (32GB),https://prod.danawa.com/info/?pcode=30333851&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,6502718,Terabyte Ramonster DDR4-2666 CL19 BLACK (8GB),https://prod.danawa.com/info/?pcode=6502718&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,16411766,마이크론 Crucial 노트북 DDR4-3200 CL22 중고 (8GB),https://prod.danawa.com/info/?pcode=16411766&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,54966680,마이크론 Crucial 노트북 DDR5-5600 CL46 대원씨티에스 (16GB),https://prod.danawa.com/info/?pcode=54966680&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,105817931,비트엠 Newsync DDR5 PC5-5600 CL46 (16GB),https://prod.danawa.com/info/?pcode=105817931&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,513873,삼성전자 DDR2-800 (1GB),https://prod.danawa.com/info/?pcode=513873&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,17899709,삼성전자 DDR4-2400 ECC/REG 중고 (16GB),https://prod.danawa.com/info/?pcode=17899709&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,126195296,삼성전자 DDR5-4800 ECC/REG 중고 (16GB),https://prod.danawa.com/info/?pcode=126195296&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,126195300,삼성전자 DDR5-4800 ECC/REG 중고 (64GB),https://prod.danawa.com/info/?pcode=126195300&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,126225602,삼성전자 노트북 DDR5-4800 중고 (32GB),https://prod.danawa.com/info/?pcode=126225602&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,125873316,삼성전자 노트북 DDR5-5600 중고 (24GB),https://prod.danawa.com/info/?pcode=125873316&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,100192370,킹스톤 FURY DDR5-5600 CL36 Beast 블랙 코잇 (32GB),https://prod.danawa.com/info/?pcode=100192370&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,103753112,킹스톤 FURY 노트북 DDR5-5600 CL40 Impact 코잇 (16GB),https://prod.danawa.com/info/?pcode=103753112&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-21T12:01:12+09:00,126225396,타무즈 DDR5-5600 CL46 (64GB),https://prod.danawa.com/info/?pcode=126225396&cate=112752,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
