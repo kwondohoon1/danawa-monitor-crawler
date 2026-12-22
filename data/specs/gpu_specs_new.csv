@@ -1,57 +1,57 @@
 ﻿collected_at,product_code,product_name,product_url,chipset,interface,memory_type,memory_size,base_clock,boost_clock,stream_processors,memory_bandwidth,outputs,power_consumption,recommended_psu,power_connector,length,thickness,fans,full_spec,registration_month,fetch_status,error
-2026-12-22T17:25:56+09:00,63468341,ASUS DUAL 지포스 RTX 3060 O12G OC D6 12GB 대원씨티에스,https://prod.danawa.com/info/?pcode=63468341&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,94524596,ASUS DUAL 지포스 RTX 5050 D6 8GB 대원씨티에스,https://prod.danawa.com/info/?pcode=94524596&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,126195423,ASUS DUAL 지포스 RTX 5060 OC D7 8GB Advanced 코잇,https://prod.danawa.com/info/?pcode=126195423&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,126195510,ASUS DUAL 지포스 RTX 5060 OC D7 8GB Anchor 코잇,https://prod.danawa.com/info/?pcode=126195510&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,85507805,ASUS PRIME 라데온 RX 9070 XT OC D6 16GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=85507805&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,91496162,ASUS PRIME 지포스 RTX 5060 OC D7 8GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=91496162&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,82433444,ASUS PRIME 지포스 RTX 5060 TI D7 8GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=82433444&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,104615543,ASUS ProArt 지포스 RTX 5070 Ti OC D7 16GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=104615543&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,124335169,ASUS ProArt 지포스 RTX 5090 OC D7 32GB 코잇,https://prod.danawa.com/info/?pcode=124335169&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,75373694,ASUS ROG Astral 지포스 RTX 5080 OC D7 16GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=75373694&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,122726926,ASUS ROG Astral 지포스 RTX 5080 OC D7 16GB 코잇,https://prod.danawa.com/info/?pcode=122726926&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,126323622,ASUS ROG Astral 지포스 RTX 5090 OC D7 32GB 20th edition 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=126323622&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,13467587,ASUS ROG STRIX 지포스 RTX 3060 O12G GAMING OC D6 12GB,https://prod.danawa.com/info/?pcode=13467587&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,12204407,ASUS ROG STRIX 지포스 RTX 3080 O10G GAMING OC D6X 10GB,https://prod.danawa.com/info/?pcode=12204407&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,92679020,ASUS ROG STRIX 지포스 RTX 5070 OC D7 12GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=92679020&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,93446453,ASUS ROG STRIX 지포스 RTX 5070 Ti OC D7 16GB 대원씨티에스,https://prod.danawa.com/info/?pcode=93446453&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,90642860,ASUS ROG STRIX 지포스 RTX 5070 Ti OC D7 16GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=90642860&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,126135256,ASUS TUF Gaming 라데온 RX 9070 XT D6 16GB Onimusha Edition 대원씨티에스,https://prod.danawa.com/info/?pcode=126135256&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,77461349,ASUS TUF Gaming 라데온 RX 9070 XT OC D6 16GB 대원씨티에스,https://prod.danawa.com/info/?pcode=77461349&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,76551374,ASUS TUF Gaming 지포스 RTX 5070 Ti OC D7 16GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=76551374&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,77964797,COLORFUL iGame 지포스 RTX 5070 Vulcan OC D7 12GB 피씨디렉트,https://prod.danawa.com/info/?pcode=77964797&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,124198340,COLORFUL iGame 지포스 RTX 5080 ULTRA OC D7 16GB 피씨디렉트,https://prod.danawa.com/info/?pcode=124198340&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,75536255,COLORFUL iGame 지포스 RTX 5080 ULTRA OC White D7 16GB 피씨디렉트,https://prod.danawa.com/info/?pcode=75536255&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,93317597,COLORFUL iGame 지포스 RTX 5080 VULCAN OC White D7 16GB 피씨디렉트,https://prod.danawa.com/info/?pcode=93317597&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,13493789,GAINWARD 지포스 GTX 1660 SUPER 고스트 V1 D6 6GB 백플레이트,https://prod.danawa.com/info/?pcode=13493789&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,75601394,GAINWARD 지포스 RTX 5080 피닉스 D7 16GB,https://prod.danawa.com/info/?pcode=75601394&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,14857991,GIGABYTE 지포스 RTX 3070 GAMING OC V2 D6 8GB 피씨디렉트,https://prod.danawa.com/info/?pcode=14857991&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,14430260,GIGABYTE 지포스 RTX 3070 Ti GAMING OC D6X 8GB 피씨디렉트,https://prod.danawa.com/info/?pcode=14430260&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,88132328,GIGABYTE 지포스 RTX 5060 Ti WINDFORCE D7 8GB 제이씨현,https://prod.danawa.com/info/?pcode=88132328&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,81716255,GIGABYTE 지포스 RTX 5060 Ti WINDFORCE OC D7 8GB 피씨디렉트,https://prod.danawa.com/info/?pcode=81716255&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,90889892,GIGABYTE 지포스 RTX 5060 WINDFORCE D7 8GB 피씨디렉트,https://prod.danawa.com/info/?pcode=90889892&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,90889865,GIGABYTE 지포스 RTX 5060 WINDFORCE OC D7 8GB 피씨디렉트,https://prod.danawa.com/info/?pcode=90889865&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,78532961,GIGABYTE 지포스 RTX 5070 WINDFORCE SFF D7 12GB 제이씨현,https://prod.danawa.com/info/?pcode=78532961&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,124720106,GIGABYTE 지포스 RTX 5080 WINDFORCE SFF D7 16G 피씨디렉트,https://prod.danawa.com/info/?pcode=124720106&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,63468341,ASUS DUAL 지포스 RTX 3060 O12G OC D6 12GB 대원씨티에스,https://prod.danawa.com/info/?pcode=63468341&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,94524596,ASUS DUAL 지포스 RTX 5050 D6 8GB 대원씨티에스,https://prod.danawa.com/info/?pcode=94524596&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,126195423,ASUS DUAL 지포스 RTX 5060 OC D7 8GB Advanced 코잇,https://prod.danawa.com/info/?pcode=126195423&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,126195510,ASUS DUAL 지포스 RTX 5060 OC D7 8GB Anchor 코잇,https://prod.danawa.com/info/?pcode=126195510&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,85507805,ASUS PRIME 라데온 RX 9070 XT OC D6 16GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=85507805&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,91496162,ASUS PRIME 지포스 RTX 5060 OC D7 8GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=91496162&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,82433444,ASUS PRIME 지포스 RTX 5060 TI D7 8GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=82433444&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,104615543,ASUS ProArt 지포스 RTX 5070 Ti OC D7 16GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=104615543&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,124335169,ASUS ProArt 지포스 RTX 5090 OC D7 32GB 코잇,https://prod.danawa.com/info/?pcode=124335169&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,75373694,ASUS ROG Astral 지포스 RTX 5080 OC D7 16GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=75373694&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,122726926,ASUS ROG Astral 지포스 RTX 5080 OC D7 16GB 코잇,https://prod.danawa.com/info/?pcode=122726926&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,126323622,ASUS ROG Astral 지포스 RTX 5090 OC D7 32GB 20th edition 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=126323622&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,13467587,ASUS ROG STRIX 지포스 RTX 3060 O12G GAMING OC D6 12GB,https://prod.danawa.com/info/?pcode=13467587&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,12204407,ASUS ROG STRIX 지포스 RTX 3080 O10G GAMING OC D6X 10GB,https://prod.danawa.com/info/?pcode=12204407&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,92679020,ASUS ROG STRIX 지포스 RTX 5070 OC D7 12GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=92679020&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,93446453,ASUS ROG STRIX 지포스 RTX 5070 Ti OC D7 16GB 대원씨티에스,https://prod.danawa.com/info/?pcode=93446453&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,90642860,ASUS ROG STRIX 지포스 RTX 5070 Ti OC D7 16GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=90642860&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,126135256,ASUS TUF Gaming 라데온 RX 9070 XT D6 16GB Onimusha Edition 대원씨티에스,https://prod.danawa.com/info/?pcode=126135256&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,77461349,ASUS TUF Gaming 라데온 RX 9070 XT OC D6 16GB 대원씨티에스,https://prod.danawa.com/info/?pcode=77461349&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,76551374,ASUS TUF Gaming 지포스 RTX 5070 Ti OC D7 16GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=76551374&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,77964797,COLORFUL iGame 지포스 RTX 5070 Vulcan OC D7 12GB 피씨디렉트,https://prod.danawa.com/info/?pcode=77964797&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,124198340,COLORFUL iGame 지포스 RTX 5080 ULTRA OC D7 16GB 피씨디렉트,https://prod.danawa.com/info/?pcode=124198340&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,75536255,COLORFUL iGame 지포스 RTX 5080 ULTRA OC White D7 16GB 피씨디렉트,https://prod.danawa.com/info/?pcode=75536255&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,93317597,COLORFUL iGame 지포스 RTX 5080 VULCAN OC White D7 16GB 피씨디렉트,https://prod.danawa.com/info/?pcode=93317597&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,13493789,GAINWARD 지포스 GTX 1660 SUPER 고스트 V1 D6 6GB 백플레이트,https://prod.danawa.com/info/?pcode=13493789&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,75601394,GAINWARD 지포스 RTX 5080 피닉스 D7 16GB,https://prod.danawa.com/info/?pcode=75601394&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,14857991,GIGABYTE 지포스 RTX 3070 GAMING OC V2 D6 8GB 피씨디렉트,https://prod.danawa.com/info/?pcode=14857991&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,14430260,GIGABYTE 지포스 RTX 3070 Ti GAMING OC D6X 8GB 피씨디렉트,https://prod.danawa.com/info/?pcode=14430260&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,88132328,GIGABYTE 지포스 RTX 5060 Ti WINDFORCE D7 8GB 제이씨현,https://prod.danawa.com/info/?pcode=88132328&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,81716255,GIGABYTE 지포스 RTX 5060 Ti WINDFORCE OC D7 8GB 피씨디렉트,https://prod.danawa.com/info/?pcode=81716255&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,90889892,GIGABYTE 지포스 RTX 5060 WINDFORCE D7 8GB 피씨디렉트,https://prod.danawa.com/info/?pcode=90889892&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,90889865,GIGABYTE 지포스 RTX 5060 WINDFORCE OC D7 8GB 피씨디렉트,https://prod.danawa.com/info/?pcode=90889865&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,78532961,GIGABYTE 지포스 RTX 5070 WINDFORCE SFF D7 12GB 제이씨현,https://prod.danawa.com/info/?pcode=78532961&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,124720106,GIGABYTE 지포스 RTX 5080 WINDFORCE SFF D7 16G 피씨디렉트,https://prod.danawa.com/info/?pcode=124720106&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
 2026-12-10T11:01:33+09:00,77086589,MANLI 지포스 RTX 5070 Ti Polar Fox OC D7 16GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=77086589&cate=112753,RTX 5070 Ti,PCIe5.0x16,GDDR7,16GB,2295,2482MHz,8960,896 GB/s,"HDMI , DP",300W,,16핀(12V2x6) x1,312mm,52mm,3팬,"RTX 5070 Ti / PCIe5.0x16 / 전원 포트: 16핀(12V2x6) x1 / 가로(길이): 312mm / 베이스클럭: 2295 / 부스트클럭: 2482MHz / 스트림 프로세서: 8960 / 최대 AI TOPS: 1406(FP4) / GDDR7 / VRAM 대역폭: 896 GB/s / 출력단자: HDMI , DP / 지원정보: 8K 지원 , HDR 지원 / 사용전력: 300W / 전원부: 14+3페이즈 / 3팬 / 두께: 52mm / 제로팬(0-dB기술) / 백플레이트 / A/S 3년",2025/02,ok,
-2026-12-22T17:25:56+09:00,75656861,MANLI 지포스 RTX 5090 Gallardo OC D7 32GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=75656861&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,34816340,MSI 지포스 RTX 3050 벤투스 2X OC D6 6GB,https://prod.danawa.com/info/?pcode=34816340&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,17466311,NVIDIA RTX A5500 D6 24GB,https://prod.danawa.com/info/?pcode=17466311&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,108418685,NVIDIA RTX PRO 6000 Blackwell MAX-Q 워크스테이션 에디션 D7 96GB (벌크),https://prod.danawa.com/info/?pcode=108418685&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,90642689,PALIT 지포스 RTX 5060 Ti DUAL OC D7 8GB 이엠텍,https://prod.danawa.com/info/?pcode=90642689&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,95206559,PNY 지포스 RTX 5060 Ti D7 8GB Dual Fan 제이씨현,https://prod.danawa.com/info/?pcode=95206559&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,93385700,PNY 지포스 RTX 5060 Ti OC D7 8GB Dual Fan 한성컴퓨터,https://prod.danawa.com/info/?pcode=93385700&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,77382623,SAPPHIRE 라데온 RX 9070 PURE OC D6 16GB,https://prod.danawa.com/info/?pcode=77382623&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,124480888,SAPPHIRE 라데온 RX 9070 XT NITRO+ OC D6 16GB PhantomLink Polar,https://prod.danawa.com/info/?pcode=124480888&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,29825429,TAGER 지포스 GTX 1660 SUPER Dual D6 6GB,https://prod.danawa.com/info/?pcode=29825429&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,14918684,갤럭시 GALAX 지포스 RTX 3060 Ti EX BLACK OC D6 8GB LHR,https://prod.danawa.com/info/?pcode=14918684&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,14788691,갤럭시 GALAX 지포스 RTX 3060 Ti EX WHITE OC D6 8GB LHR,https://prod.danawa.com/info/?pcode=14788691&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,82779548,갤럭시 GALAX 지포스 RTX 4060 2X OC V3 D6 8GB,https://prod.danawa.com/info/?pcode=82779548&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,98484845,갤럭시 GALAZ 지포스 RTX 5050 BLACK OC V2 D6 8GB DUAL HDMI,https://prod.danawa.com/info/?pcode=98484845&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,77961743,갤럭시 GALAZ 지포스 RTX 5070 Ti EX GAMER BLACK OC D7 16GB,https://prod.danawa.com/info/?pcode=77961743&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,75075512,갤럭시 GALAZ 지포스 RTX 5080 BLACK OC D7 16GB,https://prod.danawa.com/info/?pcode=75075512&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,79397834,액슬 지포스 GT730 클래식 D3 4GB 에즈윈,https://prod.danawa.com/info/?pcode=79397834&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,126135221,액슬 지포스 GTX 1660 Ti D6 6GB 에즈윈,https://prod.danawa.com/info/?pcode=126135221&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,47806457,액슬 지포스 RTX 3050 D6 6GB 에즈윈,https://prod.danawa.com/info/?pcode=47806457&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,37932260,액슬 지포스 RTX 3060 Ti D6 8GB White 에즈윈,https://prod.danawa.com/info/?pcode=37932260&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
-2026-12-22T17:25:56+09:00,94815662,에이서 니트로 라데온 RX 9070 XT OC D6 16GB,https://prod.danawa.com/info/?pcode=94815662&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,75656861,MANLI 지포스 RTX 5090 Gallardo OC D7 32GB 인텍앤컴퍼니,https://prod.danawa.com/info/?pcode=75656861&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,34816340,MSI 지포스 RTX 3050 벤투스 2X OC D6 6GB,https://prod.danawa.com/info/?pcode=34816340&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,17466311,NVIDIA RTX A5500 D6 24GB,https://prod.danawa.com/info/?pcode=17466311&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,108418685,NVIDIA RTX PRO 6000 Blackwell MAX-Q 워크스테이션 에디션 D7 96GB (벌크),https://prod.danawa.com/info/?pcode=108418685&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,90642689,PALIT 지포스 RTX 5060 Ti DUAL OC D7 8GB 이엠텍,https://prod.danawa.com/info/?pcode=90642689&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,95206559,PNY 지포스 RTX 5060 Ti D7 8GB Dual Fan 제이씨현,https://prod.danawa.com/info/?pcode=95206559&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,93385700,PNY 지포스 RTX 5060 Ti OC D7 8GB Dual Fan 한성컴퓨터,https://prod.danawa.com/info/?pcode=93385700&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,77382623,SAPPHIRE 라데온 RX 9070 PURE OC D6 16GB,https://prod.danawa.com/info/?pcode=77382623&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,124480888,SAPPHIRE 라데온 RX 9070 XT NITRO+ OC D6 16GB PhantomLink Polar,https://prod.danawa.com/info/?pcode=124480888&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,29825429,TAGER 지포스 GTX 1660 SUPER Dual D6 6GB,https://prod.danawa.com/info/?pcode=29825429&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,14918684,갤럭시 GALAX 지포스 RTX 3060 Ti EX BLACK OC D6 8GB LHR,https://prod.danawa.com/info/?pcode=14918684&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,14788691,갤럭시 GALAX 지포스 RTX 3060 Ti EX WHITE OC D6 8GB LHR,https://prod.danawa.com/info/?pcode=14788691&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,82779548,갤럭시 GALAX 지포스 RTX 4060 2X OC V3 D6 8GB,https://prod.danawa.com/info/?pcode=82779548&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,98484845,갤럭시 GALAZ 지포스 RTX 5050 BLACK OC V2 D6 8GB DUAL HDMI,https://prod.danawa.com/info/?pcode=98484845&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,77961743,갤럭시 GALAZ 지포스 RTX 5070 Ti EX GAMER BLACK OC D7 16GB,https://prod.danawa.com/info/?pcode=77961743&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,75075512,갤럭시 GALAZ 지포스 RTX 5080 BLACK OC D7 16GB,https://prod.danawa.com/info/?pcode=75075512&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,79397834,액슬 지포스 GT730 클래식 D3 4GB 에즈윈,https://prod.danawa.com/info/?pcode=79397834&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,126135221,액슬 지포스 GTX 1660 Ti D6 6GB 에즈윈,https://prod.danawa.com/info/?pcode=126135221&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,47806457,액슬 지포스 RTX 3050 D6 6GB 에즈윈,https://prod.danawa.com/info/?pcode=47806457&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,37932260,액슬 지포스 RTX 3060 Ti D6 8GB White 에즈윈,https://prod.danawa.com/info/?pcode=37932260&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
+2026-12-22T18:01:05+09:00,94815662,에이서 니트로 라데온 RX 9070 XT OC D6 16GB,https://prod.danawa.com/info/?pcode=94815662&cate=112753,,,,,,,,,,,,,,,,,,error,HTTPError: HTTP Error 403: 
