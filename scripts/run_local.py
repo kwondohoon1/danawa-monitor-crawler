@@ -94,7 +94,8 @@ def log(text: str) -> None:
 
 def run(command: list[str]) -> int:
     log("+ " + " ".join(command))
-    return subprocess.run(command, cwd=ROOT, stdin=subprocess.DEVNULL).returncode
+    output = sys.stdout if sys.stdout is not sys.__stdout__ else None
+    return subprocess.run(command, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=output, stderr=output).returncode
 
 
 def python(command: list[str]) -> int:
@@ -178,8 +179,7 @@ def main() -> int:
         for old in sorted(logs.glob("*.log"))[:-30]:
             old.unlink()
         stream = (logs / f"{day}.log").open("a", encoding="utf-8")
-        os.dup2(stream.fileno(), 1)   # 자식 프로세스(크롤러·git) 출력도 같은 파일로
-        os.dup2(stream.fileno(), 2)
+        sys.stdout = sys.stderr = stream   # 자식 프로세스 출력은 run() 이 같은 파일로 넘긴다 (숨은 창이라 콘솔이 없음)
     log(f"=== start {now:%Y-%m-%d %H:%M}")
     push()   # 지난번에 못 올린 커밋이 있으면 올리고, 최신으로 맞춘다
     parts_ok = python(["scripts/run_hourly_component_prices.py", "--once"]) == 0
