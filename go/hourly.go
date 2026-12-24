@@ -667,6 +667,9 @@ func (c *client) openOffers(code string) ([]offer, error) {
 	if err != nil {
 		return nil, err
 	}
+	if result == nil { // 오픈마켓·종합몰에서 파는 곳이 없는 상품
+		return nil, nil
+	}
 	if !isObject(result) {
 		return nil, errors.New("unexpected offer list")
 	}
