@@ -5,6 +5,7 @@ import importlib.util
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest import mock
 
@@ -53,13 +54,64 @@ class JobTests(unittest.TestCase):
     def test_every_script_exists_and_specs_refresh_once_a_week(self):
         full = {}
         for weekday in range(7):
-            for job in run_local.daily_jobs(weekday):
-                for command in job.commands + job.optional:
-                    self.assertTrue((ROOT / command[0]).exists(), command[0])
-                if job.name.endswith("-specs") and "--only-missing" not in job.commands[0]:
-                    full.setdefault(job.name, []).append(weekday)
+            for job in [run_local.hourly_job(datetime(2026, 12, 24, 15)), *run_local.daily_jobs(weekday)]:
+                for step in job.steps + job.optional:
+                    for command in step.python:
+                        self.assertTrue((ROOT / command[0]).exists(), command[0])
+                if job.name.endswith("-specs"):
+                    step = job.steps[0]
+                    self.assertEqual("-only-missing" in step.go, "--only-missing" in step.python[0])
+                    if "-only-missing" not in step.go:
+                        full.setdefault(job.name, []).append(weekday)
         self.assertEqual({"monitor-specs": [0], "tv-specs": [1], "keyboard-specs": [2], "laptop-specs": [3],
                           "component-specs": [4]}, full)
+
+
+class FallbackTests(unittest.TestCase):
+    """Go 가 고장 나면 파이썬이 이어받고, 다나와가 막으면(3) 이어받지 않는다."""
+
+    def run_job(self, codes, optional=False, built=True):
+        ran = []
+
+        def fake_run(command):
+            name = "go" if command[0] == str(run_local.CRAWLER) else "py" if command[0] == sys.executable else command[1]
+            ran.append(name)
+            return codes.get(name, 0)
+
+        step = run_local.Step(["prices", "tv"], [["a.py"], ["b.py"]])
+        job = run_local.Job("tv", "", [step], [], [step] if optional else [])
+        with mock.patch.object(run_local, "run", fake_run), mock.patch.object(run_local, "build_crawler", lambda: built), \
+                mock.patch.object(run_local, "commit_and_push", lambda job: ran.append("commit") or True):
+            try:
+                return run_local.run_job(job), ran
+            except run_local.Blocked:
+                return "blocked", ran
+
+    def test_go_success_never_runs_python(self):
+        self.assertEqual((True, ["go", "commit"]), self.run_job({}))
+
+    def test_broken_go_falls_back_to_python(self):
+        for code in (1, 2, 0xC0000005):
+            self.assertEqual((True, ["go", "checkout", "py", "py", "commit"]), self.run_job({"go": code}))
+        self.assertEqual((True, ["checkout", "py", "py", "commit"]), self.run_job({}, built=False))
+
+    def test_both_failing_is_a_failure(self):
+        self.assertEqual((False, ["go", "checkout", "py", "checkout"]), self.run_job({"go": 1, "py": 1}))
+
+    def test_refused_by_danawa_does_not_switch_to_python(self):
+        self.assertEqual(("blocked", ["go", "checkout"]), self.run_job({"go": run_local.BLOCKED}))
+
+    def test_refusal_ends_the_whole_run(self):
+        ran = []
+
+        def runner(job):
+            ran.append(job.name)
+            raise run_local.Blocked
+
+        with tempfile.TemporaryDirectory() as tmp:
+            jobs = [run_local.Job(name, "", [], []) for name in "ab"]
+            self.assertEqual(["a (blocked)"], run_local.collect(jobs, Path(tmp) / "done.json", "day", runner))
+        self.assertEqual(["a"], ran)
 
 
 class OnlyMissingTests(unittest.TestCase):
