@@ -25,7 +25,7 @@ from danawa_crawler.monitor_specs import (
     too_many_errors,
     value_tokens,
 )
-from danawa_crawler.spec_run import fetch_specs
+from danawa_crawler.spec_run import fetch_specs, known_specs
 
 
 SPEC_FIELDS = [
@@ -335,10 +335,12 @@ def crawl_laptop_specs(
     timeout: int,
     retries: int,
     limit: int | None,
+    only_missing: bool = False,
 ) -> tuple[int, int]:
     items = load_laptop_inputs(input_path, limit)
     collected_at = now_kst_iso()
-    ordered = fetch_specs(items, lambda item: fetch_one(item, collected_at, timeout, retries), workers, "laptop specs")
+    ordered = fetch_specs(items, lambda item: fetch_one(item, collected_at, timeout, retries), workers, "laptop specs",
+                          known_specs(output_path) if only_missing else None)
     if ordered is None:
         return len(items), len(items)
     errors = sum(1 for row in ordered if row["fetch_status"] == "error")
@@ -357,6 +359,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--timeout", type=int, default=20, help="Request timeout in seconds.")
     parser.add_argument("--retries", type=int, default=2, help="Retries per product.")
     parser.add_argument("--limit", type=int, help="Limit products for testing.")
+    parser.add_argument("--only-missing", action="store_true", help="Fetch only products without specs yet.")
     parser.add_argument("--fail-on-error", action="store_true", help="Exit with error if products fail.")
     parser.add_argument(
         "--max-error-share", type=float, default=0.0,
@@ -374,6 +377,7 @@ def main(argv: list[str] | None = None) -> int:
         timeout=args.timeout,
         retries=max(0, args.retries),
         limit=args.limit,
+        only_missing=args.only_missing,
     )
     print(f"saved {total} laptop specs to {args.output} ({errors} errors)")
     if args.fail_on_error and too_many_errors(errors, total, args.max_error_share):
