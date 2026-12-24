@@ -7,6 +7,9 @@
   없었다 → 예약 시각 + START_AFTER(2시간)까지 오늘 한 번도 안 돌았으면 직접 시작한다 (2026-11-20 요청).
   GitHub 예약 실행은 그대로 두므로 늦게 와도 그날 가격을 한 번 더 받을 뿐이다.
 
+- 막힌 날: 최근 수집이 모두 실패하면(BLOCKED_STREAK) 하루 실행 횟수를 MAX_RUNS_WHEN_BLOCKED 로 줄인다.
+  2026-12-11 부터 막힌 채로 하루 58번 돌았다 — 헛돌면서 다나와에 요청만 쌓였다.
+
 하루 수집들은 같은 동시 실행 그룹(danawa-data-updates)이라 '대기 중' 실행은 하나만 남고 나머지는
 취소된다. 그래서 그룹에서 도는/대기 중인 실행이 없을 때만, 한 번에 하나씩 실행한다.
 """
@@ -34,6 +37,8 @@ DAILY_WORKFLOWS = [  # 실행할 우선순위
 ]
 ACTIVE = {"queued", "in_progress", "waiting", "pending", "requested"}
 MAX_RUNS_PER_DAY = 6                  # 예약 실행 포함, 하루에 이만큼 돌았으면 포기
+MAX_RUNS_WHEN_BLOCKED = 2             # 다나와가 막은 날의 하루 실행 횟수
+BLOCKED_STREAK = 5                    # 24시간 안의 최근 수집이 이만큼 연달아 실패했으면 막힌 것으로 본다
 COOL_DOWN = timedelta(minutes=40)     # 실패 뒤 이만큼 지나야 다시 돌림 (차단이 풀릴 시간)
 START_AFTER = timedelta(hours=2)      # 예약 시각에서 이만큼 지나도 안 돌았으면 직접 시작
 _CRON = re.compile(r'cron:\s*"(\d+)\s+(\d+)\s+\*\s+\*\s+\*"')
@@ -55,6 +60,13 @@ def due_times(workflows_dir: Path) -> dict[str, tuple[int, int]]:
     return due
 
 
+def looks_blocked(runs_by_workflow: dict[str, list[dict]], now: datetime) -> bool:
+    finished = [run for runs in runs_by_workflow.values() for run in runs
+                if run.get("conclusion") in ("success", "failure") and now - _time(run["createdAt"]) < timedelta(hours=24)]
+    recent = sorted(finished, key=lambda run: _time(run["createdAt"]))[-BLOCKED_STREAK:]
+    return len(recent) == BLOCKED_STREAK and all(run["conclusion"] == "failure" for run in recent)
+
+
 def pick_retry(runs_by_workflow: dict[str, list[dict]], now: datetime,
                due: dict[str, tuple[int, int]] | None = None) -> str | None:
     """지금 실행할 워크플로 하나 (없으면 None). runs 는 `gh run list --json status,conclusion,createdAt,updatedAt` 결과,
@@ -62,6 +74,7 @@ def pick_retry(runs_by_workflow: dict[str, list[dict]], now: datetime,
     if any(run.get("status") in ACTIVE for runs in runs_by_workflow.values() for run in runs):
         return None
     day_start = now.astimezone(KST).replace(hour=0, minute=0, second=0, microsecond=0)
+    max_runs = MAX_RUNS_WHEN_BLOCKED if looks_blocked(runs_by_workflow, now) else MAX_RUNS_PER_DAY
     for workflow in DAILY_WORKFLOWS:
         today = [run for run in runs_by_workflow.get(workflow, []) if _time(run["createdAt"]) >= day_start]
         if any(run.get("conclusion") == "success" for run in today):
@@ -72,7 +85,7 @@ def pick_retry(runs_by_workflow: dict[str, list[dict]], now: datetime,
                 if now >= day_start + timedelta(hours=hour, minutes=minute) + START_AFTER:
                     return workflow
             continue
-        if len(today) >= MAX_RUNS_PER_DAY:
+        if len(today) >= max_runs:
             continue
         last = max(_time(run.get("updatedAt") or run["createdAt"]) for run in today)
         if now - last < COOL_DOWN:

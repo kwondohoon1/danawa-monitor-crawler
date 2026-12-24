@@ -370,7 +370,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--timeout", type=int, default=20, help="Request timeout in seconds.")
     parser.add_argument("--retries", type=int, default=2, help="Retries per product.")
     parser.add_argument("--limit", type=int, help="Limit products for testing.")
-    parser.add_argument("--fail-on-error", action="store_true", help="Exit with error if any product fails.")
+    parser.add_argument("--fail-on-error", action="store_true", help="Exit with error if products fail.")
+    parser.add_argument(
+        "--max-error-share", type=float, default=0.0,
+        help="With --fail-on-error, only fail when more than this share of products fail (0 = any).",
+    )
     return parser
 
 
@@ -388,7 +392,7 @@ def main(argv: list[str] | None = None) -> int:
         limit=args.limit,
     )
     print(f"saved {total} {component.slug} specs to {output} ({errors} errors)")
-    if args.fail_on_error and errors:
+    if args.fail_on_error and errors > total * args.max_error_share:
         return 2
     return 0
 

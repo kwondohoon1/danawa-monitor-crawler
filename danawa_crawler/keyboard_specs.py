@@ -5,7 +5,6 @@ import csv
 import re
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -24,6 +23,7 @@ from danawa_crawler.monitor_specs import (
     too_many_errors,
     value_tokens,
 )
+from danawa_crawler.spec_run import fetch_specs
 
 
 SPEC_FIELDS = [
@@ -331,19 +331,9 @@ def crawl_keyboard_specs(
 ) -> tuple[int, int]:
     items = load_keyboard_inputs(input_path, limit)
     collected_at = datetime.now().astimezone().isoformat(timespec="seconds")
-    results: list[dict[str, str] | None] = [None] * len(items)
-
-    with ThreadPoolExecutor(max_workers=workers) as executor:
-        futures = {executor.submit(fetch_one, item, collected_at, timeout, retries): item for item in items}
-        done = 0
-        for future in as_completed(futures):
-            item = futures[future]
-            results[item.index] = future.result()
-            done += 1
-            if done % 100 == 0 or done == len(items):
-                print(f"keyboard specs: {done}/{len(items)}")
-
-    ordered = [row for row in results if row is not None]
+    ordered = fetch_specs(items, lambda item: fetch_one(item, collected_at, timeout, retries), workers, "keyboard specs")
+    if ordered is None:
+        return len(items), len(items)
     errors = sum(1 for row in ordered if row["fetch_status"] == "error")
     if errors:
         kept = keep_previous_specs(output_path, ordered, SPEC_FIELDS)

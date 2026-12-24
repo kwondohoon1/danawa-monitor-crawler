@@ -41,11 +41,15 @@ jobs:
         run: python -m unittest discover -s tests
 
       - name: Crawl GPU, RAM and SSD specs
+        id: crawl
+        continue-on-error: true
         run: |
           # 한 카테고리가 많이 실패해도(기존 파일 유지) 나머지는 계속 수집한다
+          failed=0
           for category in gpu ram ssd; do
-            python scripts/crawl_component_specs.py --category "$category" --workers 12 --timeout 20 --retries 3 || echo "$category specs: crawl had errors"
+            python scripts/crawl_component_specs.py --category "$category" --workers 12 --timeout 20 --retries 3 --fail-on-error --max-error-share 0.05 || failed=1
           done
+          exit $failed
 
       - name: Commit CSV changes
         run: |
@@ -63,3 +67,9 @@ jobs:
           else
             echo "No component specs changes"
           fi
+
+      - name: Fail when many products could not be read
+        if: steps.crawl.outcome == 'failure'
+        run: |
+          echo "::error::More than 5% of products could not be read (their previous specs were kept). Danawa may be blocking this runner (HTTP 403)."
+          exit 1
