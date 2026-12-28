@@ -15,10 +15,10 @@ CPU, 그래픽카드, 메인보드, RAM, SSD, HDD, 쿨러, 케이스, 파워는 
 | 시간 | 수집 시각 | 그래픽카드 | RAM | SSD |
 |---|---|---|---|---|
 | 07:00 | 07:00 | [889개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-12-28/gpu_07.csv) | [1,036개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-12-28/ram_07.csv) | [1,838개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-12-28/ssd_07.csv) |
-| 08:00 | 대기 | — | — | — |
-| 09:00 | 대기 | — | — | — |
-| 10:00 | 대기 | — | — | — |
-| 11:00 | 대기 | — | — | — |
+| 08:00 | 미수집 | — | — | — |
+| 09:00 | 미수집 | — | — | — |
+| 10:00 | 미수집 | — | — | — |
+| 11:00 | 11:00 | [889개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-12-28/gpu_11.csv) | [1,040개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-12-28/ram_11.csv) | [1,838개](https://github.com/kwondohoon1/danawa-monitor-crawler/blob/main/data/hourly/2026-12-28/ssd_11.csv) |
 | 12:00 | 대기 | — | — | — |
 | 13:00 | 대기 | — | — | — |
 | 14:00 | 대기 | — | — | — |
